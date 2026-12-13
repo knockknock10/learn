@@ -16,3 +16,7 @@ Library → subject → course → learning space. The AWS Cloud Practitioner co
 Open `index.html` or run `python3 -m http.server 8000`. GitHub Pages serves the root of the main branch. Hash routing supports direct course links without server rewrites. Notes, bookmarks and theme preferences are stored on the current browser. No backend or external assets required.
 
 Official CLF-C02 exam guide: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html
+
+## Visual assets and interactions
+
+Original local SVG illustrations and brand mark in `assets/`; technology marks from Devicon with its MIT license and trademark notice in `assets/logos/`. The quick course switcher opens with Ctrl/Cmd+K, recent courses are saved locally, and all links support normal browser navigation. No external image services or font requests.
