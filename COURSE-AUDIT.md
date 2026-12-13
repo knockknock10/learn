@@ -21,3 +21,9 @@ Primary sources:
 - https://aws.amazon.com/certification/certification-prep/
 
 Remaining: independent question quality validation, fresh official practice results, full real-browser regression testing, and real engineering implementation work.
+
+## Follow-up — 2026-12-14
+
+The transfer challenge previously recorded missed scenario indexes and review dates but did not expose them in the course Revision center. Added latest-attempt domain counts (6/7/8/3 questions respectively), missed scenario explanations and links to matching lessons, a review date, and a retake link. The small original bank is not an official score estimate; no answer order, storage key or scoring threshold changed. Missing or inconsistent historical records are not reconstructed. Reviewed the official CLF-C02 guide again: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html
+
+Validation: checked the actual 24-question bank and answer indexes, ran isolated helper and rendering assertions for absent, perfect, mixed, all-missed and invalid records, and added reproducible Node regression tests (`node --test tests/challenge-review.test.cjs`). Full browser regression and deployed verification of this patch remain pending. Next: verify the browser experience with real local progress before expanding the bank.
