@@ -40,3 +40,7 @@ The Learn tab is a dedicated reader with topic navigation, interactive walkthrou
 34 locally hosted original SVG concept maps, eight additional interactive browser-only models (plus the original capacity simulation), and 34 open-ended teach-back prompts in Revision. All quantitative model rates are illustrative, not real pricing. The roadmap includes a searchable mapping of 111 named entries from the current English official in-scope service list reviewed 2026-12-14, alongside the 19 task statements. The published AWS list is not exhaustive. No paid AWS resources are required. Diagrams are simplified teaching models, not deployment blueprints.
 
 Coverage review also checks the current guide revision 1.3 (October 29, 2026), includes clarifications for multi-Region designs, IAM password policy, AWS Auto Scaling, partner benefits and legacy names. The indexed service names use common abbreviations. AWS does not publish a comprehensive exam-question list.
+
+## Independent quality review
+
+See [COURSE-AUDIT.md](COURSE-AUDIT.md). The new 24-question reasoning challenge brings the original practice bank to 305 questions. Existing assessment order and keys remain unchanged. First-attempt scores are retained when known; current topic checks use the latest score, not the best. Local practice is not an official exam score.
