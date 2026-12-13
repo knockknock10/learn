@@ -1,4 +1,4 @@
-/* Original learning material. Source links are included per lesson. */
+/* Original learning material. Official reference links are included per lesson. */
 const CLF_CURRICULUM = {
   "course": "aws/cloud-practitioner",
   "version": 1,
@@ -11,41 +11,78 @@ const CLF_CURRICULUM = {
         {
           "id": "cloud-basics",
           "title": "Cloud computing from zero",
-          "minutes": 35,
-          "objective": "Explain the cloud value proposition, the service models and when cloud resources are useful. (1.1, 3.1)",
+          "minutes": 45,
+          "objective": "Explain why cloud computing exists, recognize the six AWS cloud benefits, distinguish service and deployment models, and reason about who manages each part of a workload. CLF-C02 task 1.1; supporting foundations for later domains.",
           "sections": [
             {
-              "heading": "Before the cloud",
+              "heading": "1. Start from zero: what is a server?",
               "paragraphs": [
-                "Imagine your team needs a website and a database. Traditionally, you buy or lease servers, arrange power and cooling, install an operating system, deploy software and keep spare capacity for demand spikes. Even unused equipment costs money.",
-                "Cloud computing lets you provision computing resources such as virtual machines, storage and managed databases through a provider's APIs, console or tools. You can request capacity when required and release it afterward. The hardware still exists; someone else operates the physical facilities."
+                "A server is a computer or software process that provides something to another computer. When a browser requests a web page or a mobile application calls an API, a server receives the request, processes it and returns a response. A typical web application also needs persistent storage, a database and a network connection.",
+                "Consider a small GitHub analytics application: its backend reads repository metadata, stores application data and serves requests. Locally you can run the backend and database on your laptop, but once other users need access, the application needs a reachable, reliably operated environment. This is an example, not a requirement to use AWS."
               ]
             },
             {
-              "heading": "Why businesses adopt cloud",
+              "heading": "2. The traditional data-center problem",
               "paragraphs": [
-                "Provision resources quickly, experiment without procuring hardware, and deploy nearer to customers. Sharing large-scale infrastructure can lower unit costs. Usage-based pricing converts many upfront infrastructure purchases into ongoing operating costs.",
-                "Elastic resources help avoid committing to an inaccurate capacity forecast. The provider takes over physical data-center work, freeing teams to focus on their applications. These benefits require good engineering and cost management; moving to cloud does not guarantee savings or availability."
+                "Imagine launching this application on equipment your team owns. First estimate traffic, buy machines, configure networks and storage, install operating systems, arrange physical security, cooling and power, and hire or train people to operate the equipment. You must do this before knowing how much traffic the application will actually receive.",
+                "Underestimate demand and requests queue or fail. Overestimate demand and hardware sits idle. Buying more equipment may take weeks. You also remain responsible for replacing failed components and protecting the physical facility."
               ]
             },
             {
-              "heading": "Service models: where your responsibility ends",
+              "heading": "3. What cloud computing changes",
               "paragraphs": [
-                "IaaS (infrastructure as a service): rent compute, network and storage. With a typical Amazon EC2 virtual machine, the customer manages the guest OS and application; AWS manages the physical infrastructure.",
-                "PaaS (platform as a service): use a managed application platform that takes care of more infrastructure and runtime operations. Your team supplies application code, configuration and data. AWS Elastic Beanstalk is a managed deployment platform example; underlying resources and responsibilities still matter.",
-                "SaaS (software as a service): consume a ready-to-use application, such as hosted email. You configure access and use the software rather than operating its runtime. SaaS customers remain responsible for appropriate access and data handling."
+                "Cloud computing gives you access to remotely operated computing capabilities through a network. You can request resources when needed, use them and release them when finished. A cloud provider owns and operates physical infrastructure; customers configure and use services according to their needs.",
+                "Three basic resource categories are compute (run instructions), storage (persist bytes) and networking (move information). A database is specialized software or a managed service for storing, querying and changing structured application data.",
+                "On AWS, you can provision resources through the AWS Management Console, CLI, SDKs or infrastructure-as-code tools. The request goes through a service API. AWS creates or allocates the requested capacity according to the service and configuration, then measures billable usage. This is not magical remote hardware: it is infrastructure exposed through programmable services."
               ]
             },
             {
-              "heading": "Deployment models",
+              "heading": "4. The six AWS cloud advantages",
               "paragraphs": [
-                "Public cloud uses provider-operated resources offered to many customers with logical isolation. Private cloud is dedicated to one organization and can be operated on-premises or elsewhere. Hybrid cloud integrates cloud services with an existing environment. Multi-cloud uses more than one cloud provider. These are deployment choices, not service models."
+                "Variable expense rather than large fixed infrastructure purchases: use capacity according to demand instead of buying all of it upfront. Not every cloud cost is variable; commitments and other fixed obligations still exist.",
+                "Economies of scale: a provider spreads infrastructure and operational investment across many customers, which can lower unit cost. This is a provider-level effect, distinct from scaling one application.",
+                "Reduce capacity forecasting risk: allocate resources to observed demand and adjust them. You still plan limits, database capacity and failure behavior.",
+                "Speed and agility: environments can be provisioned quickly and discarded after an experiment. Developers spend less time waiting on physical infrastructure.",
+                "Less data-center operations: AWS handles facilities and physical infrastructure, leaving customers more time for workloads. Application operations, access and configuration responsibilities remain.",
+                "Global deployment: use available AWS Regions and delivery services to reach geographically distributed users. Region selection, data location and latency still require deliberate decisions."
+              ]
+            },
+            {
+              "heading": "5. Service models: what do you manage?",
+              "paragraphs": [
+                "Infrastructure as a Service (IaaS): request infrastructure and manage more of the stack yourself. With Amazon EC2, AWS manages the physical host and virtualization layer, while you normally manage the guest OS, installed runtime, application, permissions and data.",
+                "Platform as a Service (PaaS): a managed application platform takes over more infrastructure and deployment work. AWS Elastic Beanstalk can provision and manage supporting resources, while the customer supplies code and configuration and still owns relevant security and maintenance choices. AWS service boundaries vary; do not assume every platform service has identical responsibilities.",
+                "Software as a Service (SaaS): use a finished application instead of deploying your own runtime. A hosted business email product is an example. Customers still manage appropriate user access, settings and how their data is used.",
+                "The right model depends on control versus operational effort. A VM gives flexibility when you need custom system packages or OS settings. A platform can speed up delivery. A SaaS product makes sense when the application itself is not your differentiating work."
+              ]
+            },
+            {
+              "heading": "6. Deployment models: where do workloads run?",
+              "paragraphs": [
+                "Public cloud is provider-operated cloud infrastructure available to multiple customers. The term does not mean the resources, application or data are publicly accessible. Access depends on your configuration and authorization.",
+                "Private cloud is a cloud environment dedicated to one organization. It may be operated in an organization's data center or hosted elsewhere. Not every traditional on-premises server environment is automatically a private cloud.",
+                "Hybrid cloud combines cloud and existing environments in an integrated architecture. For example, an AWS application may query an on-premises database through private connectivity. Multi-cloud refers to using more than one cloud provider; a system can be hybrid and multi-cloud at the same time."
+              ]
+            },
+            {
+              "heading": "7. Meet the first AWS services",
+              "paragraphs": [
+                "Amazon EC2 provides virtual server instances. Amazon S3 is object storage for files and other objects. Amazon RDS is managed relational database infrastructure. Amazon VPC lets you define logically isolated network environments. You will learn the service-specific details later; for now identify their fundamental roles.",
+                "For the example application, imagine an API on EC2, a relational database on RDS and exported reports in S3. A VPC provides the network environment for appropriate resources. Each service solves a different problem. A database should not be replaced with object storage simply because both persist information."
+              ]
+            },
+            {
+              "heading": "8. How to reason about a cloud decision",
+              "paragraphs": [
+                "Start with the workload: what does it do, how many requests does it serve, what data must persist, and what failures are acceptable? Decide how much control you need, what work can be managed by a provider and how resources will be secured.",
+                "Estimate cost across the entire workload, not just a VM. Design for reliability, measure performance and monitor usage. Cloud resources make these decisions easier to implement and change; cloud adoption does not make a weak architecture automatically good.",
+                "For this certification, focus on understanding the service category and business value. Designing a production network, writing deployment manifests and diagnosing a running workload are valuable later engineering skills, not required hands-on tasks for this foundational exam."
               ]
             }
           ],
-          "example": "Your campus project needs a backend for one month. Instead of purchasing a physical server, use a temporary cloud resource, configure access, deploy the app, monitor usage and delete resources afterward. Managed hosting can reduce maintenance, but you still own application correctness and access control.",
-          "trap": "Do not confuse public cloud with publicly accessible data. Do not assume cloud means free, automatically secure, or automatically highly available. Public/private/hybrid describe deployment; IaaS/PaaS/SaaS describe what is managed.",
-          "interview": "Explain to an interviewer why a startup might choose a managed platform instead of a virtual machine, and why a company with custom OS requirements might make the opposite choice. Discuss ownership, time to market, cost and operational effort.",
+          "example": "Suppose a repository analytics API uses one web process, PostgreSQL and exported reports. You can deploy the application code to a managed platform or run it on an EC2 instance. A managed relational database can reduce database server administration; object storage can hold generated reports. If traffic is unpredictable, avoid permanently allocating capacity for an unmeasured peak. Make a small test deployment, observe actual demand, check security and estimate costs before scaling. This is a conceptual example; no account or paid lab is required.",
+          "trap": "Cloud is not free, automatically secure, or automatically fault tolerant. Public cloud is not the same as public access. Economies of scale describes the provider's unit-cost advantage; elasticity describes adjusting your workload capacity. IaaS/PaaS/SaaS describe the management boundary, while public/private/hybrid describe the deployment environment.",
+          "interview": "A team is building an internal API. Explain when you would choose EC2 instead of a managed application platform. A strong answer discusses application constraints, the amount of OS control required, operational expertise, deployment speed, monitoring, security, failure recovery and total cost. Do not choose a service solely because it is popular.",
           "recall": [
             [
               "What is cloud computing?",
@@ -141,8 +178,172 @@ const CLF_CURRICULUM = {
             {
               "title": "AWS — cloud computing models",
               "url": "https://aws.amazon.com/types-of-cloud-computing/"
+            },
+            {
+              "title": "AWS — cloud deployment strategies",
+              "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-education-hybrid-multicloud/cloud-deployment-strategies.html"
+            },
+            {
+              "title": "AWS Cloud Essentials",
+              "url": "https://aws.amazon.com/getting-started/cloud-essentials/"
             }
-          ]
+          ],
+          "reference": {
+            "lead": "Cloud is a delivery model for programmable computing resources. AWS is one provider; the cloud is not a synonym for AWS, the internet or remote storage.",
+            "terms": [
+              [
+                "Compute",
+                "Executes applications and instructions."
+              ],
+              [
+                "Storage",
+                "Keeps bytes beyond an individual request or process."
+              ],
+              [
+                "Networking",
+                "Connects clients, services and resources."
+              ],
+              [
+                "Database",
+                "Organizes persistent application data for querying and updates."
+              ],
+              [
+                "Provisioning",
+                "Allocating and configuring a resource."
+              ],
+              [
+                "On-demand",
+                "Request resources when needed rather than purchasing infrastructure in advance."
+              ]
+            ],
+            "tables": [
+              {
+                "title": "Service model comparison",
+                "headers": [
+                  "Model",
+                  "You mainly manage",
+                  "Provider manages more of",
+                  "Example"
+                ],
+                "rows": [
+                  [
+                    "IaaS",
+                    "Guest OS, runtime, application, data and access",
+                    "Physical infrastructure, virtualization",
+                    "EC2 virtual instance"
+                  ],
+                  [
+                    "PaaS",
+                    "Application, configuration, data and access",
+                    "Platform and supporting infrastructure",
+                    "Elastic Beanstalk (service-specific boundaries)"
+                  ],
+                  [
+                    "SaaS",
+                    "Usage, settings, access and data handling",
+                    "Complete application stack",
+                    "Hosted business email"
+                  ]
+                ]
+              },
+              {
+                "title": "Deployment model comparison",
+                "headers": [
+                  "Model",
+                  "Meaning",
+                  "When it fits"
+                ],
+                "rows": [
+                  [
+                    "Public cloud",
+                    "Provider-operated shared cloud infrastructure",
+                    "On-demand resources with logical isolation"
+                  ],
+                  [
+                    "Private cloud",
+                    "Cloud environment dedicated to one organization",
+                    "Dedicated operating or regulatory requirements"
+                  ],
+                  [
+                    "Hybrid cloud",
+                    "Integrated cloud and existing infrastructure",
+                    "Keep some systems on-premises while extending others"
+                  ],
+                  [
+                    "Multi-cloud",
+                    "Two or more cloud providers",
+                    "Provider-specific needs or organizational constraints"
+                  ]
+                ]
+              },
+              {
+                "title": "Six advantages: exam recognition",
+                "headers": [
+                  "Advantage",
+                  "Scenario clue"
+                ],
+                "rows": [
+                  [
+                    "Fixed to variable expense",
+                    "Avoid purchasing capacity upfront"
+                  ],
+                  [
+                    "Economies of scale",
+                    "Provider aggregates demand across customers"
+                  ],
+                  [
+                    "Less capacity guessing",
+                    "Adjust resources to measured demand"
+                  ],
+                  [
+                    "Speed and agility",
+                    "Create an environment quickly"
+                  ],
+                  [
+                    "Less data-center maintenance",
+                    "Focus on applications rather than physical facilities"
+                  ],
+                  [
+                    "Global reach",
+                    "Deploy closer to users in other geographies"
+                  ]
+                ]
+              }
+            ],
+            "summary": [
+              "Cloud resources are provisioned through service interfaces and can be allocated and released as needed.",
+              "Compute, storage, networking and databases are different building blocks.",
+              "IaaS, PaaS and SaaS differ in how much of the stack the customer controls and operates.",
+              "Deployment models describe where and with whom workloads run; public cloud does not imply public data.",
+              "AWS reduces physical infrastructure work but does not remove customer responsibilities."
+            ],
+            "walkthrough": {
+              "title": "Follow one web request",
+              "steps": [
+                [
+                  "Browser",
+                  "Sends a request for repository statistics."
+                ],
+                [
+                  "Network",
+                  "Routes the request to the application's reachable endpoint."
+                ],
+                [
+                  "Compute",
+                  "The API validates the request and runs application logic."
+                ],
+                [
+                  "Database",
+                  "Returns persisted repository metadata if needed."
+                ],
+                [
+                  "Response",
+                  "The API serializes the result and sends it back to the browser."
+                ]
+              ],
+              "note": "The same logical request path can exist on a local machine or in cloud infrastructure. Cloud changes how the supporting resources are provisioned and operated."
+            }
+          }
         },
         {
           "id": "global-infrastructure",
@@ -168,6 +369,13 @@ const CLF_CURRICULUM = {
               "paragraphs": [
                 "Edge locations bring network services closer to users. Amazon CloudFront is a content delivery network (CDN) that can cache eligible content at edge locations. On a cache hit, content is delivered without going all the way to the origin. A miss requires fetching from an origin such as an S3 bucket or an HTTP application.",
                 "Edge locations are not interchangeable with Regions or AZs. A CDN does not make the origin database globally replicated, and dynamic traffic may still require a trip to the origin."
+              ]
+            },
+            {
+              "heading": "Other infrastructure extensions",
+              "paragraphs": [
+                "AWS Local Zones extend selected AWS infrastructure capabilities closer to metropolitan users for workloads with strict latency needs. Wavelength Zones bring selected compute and storage capabilities into telecommunications 5G edge environments. Both differ from CloudFront edge locations, which support network/content delivery services.",
+                "For the foundational exam, prioritize the core distinction between Regions, AZs and CloudFront edge locations. Check the official infrastructure documentation for supported locations and capabilities rather than memorizing a changing count."
               ]
             },
             {
@@ -275,8 +483,132 @@ const CLF_CURRICULUM = {
             {
               "title": "Amazon CloudFront developer guide",
               "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+            },
+            {
+              "title": "AWS — how CloudFront delivers content",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
             }
-          ]
+          ],
+          "reference": {
+            "lead": "A Region answers where; an Availability Zone answers which local failure domain; an edge location answers how network services reach viewers closer to them.",
+            "terms": [
+              [
+                "Region",
+                "Separate geographic area with multiple Availability Zones."
+              ],
+              [
+                "Availability Zone",
+                "Isolated location within a Region, containing one or more data centers."
+              ],
+              [
+                "Edge location / POP",
+                "Location used to bring network services such as CloudFront closer to users."
+              ],
+              [
+                "Origin",
+                "Source that supplies content to a CDN."
+              ],
+              [
+                "Latency",
+                "Time required for a request or network operation."
+              ],
+              [
+                "Cache hit",
+                "Requested cacheable response is already available in a cache."
+              ]
+            ],
+            "tables": [
+              {
+                "title": "Location types",
+                "headers": [
+                  "Concept",
+                  "Purpose",
+                  "Typical decision"
+                ],
+                "rows": [
+                  [
+                    "Region",
+                    "Geographic placement",
+                    "Data location, service availability, cost and latency"
+                  ],
+                  [
+                    "AZ",
+                    "Fault isolation within a Region",
+                    "Spread redundant application resources"
+                  ],
+                  [
+                    "Edge / POP",
+                    "Distributed network delivery",
+                    "Deliver cacheable content closer to users"
+                  ],
+                  [
+                    "Local Zone",
+                    "Selected compute/storage closer to a metropolitan area",
+                    "Latency-sensitive regional workloads"
+                  ],
+                  [
+                    "Wavelength Zone",
+                    "AWS infrastructure associated with telecom 5G edge environments",
+                    "Ultra-low-latency 5G workloads"
+                  ]
+                ]
+              },
+              {
+                "title": "Architecture decision",
+                "headers": [
+                  "Requirement",
+                  "Start with"
+                ],
+                "rows": [
+                  [
+                    "Data must stay in a permitted geography",
+                    "Region selection plus service-specific residency controls"
+                  ],
+                  [
+                    "Avoid a single AZ failure",
+                    "Multi-AZ redundancy and failure-aware routing"
+                  ],
+                  [
+                    "Reduce static asset delivery latency",
+                    "CloudFront and appropriate cache policy"
+                  ],
+                  [
+                    "Recover from a regional disaster",
+                    "Evaluate multi-Region disaster recovery with defined RTO/RPO"
+                  ]
+                ]
+              }
+            ],
+            "summary": [
+              "Regions are geographically distinct; AZs are isolated locations within Regions.",
+              "Deploying in multiple AZs is not the same as deploying in multiple Regions.",
+              "CloudFront caches eligible content; it does not replicate every database operation.",
+              "Choose a Region based on measured latency, legal constraints, service support and cost.",
+              "Local Zones and Wavelength Zones are distinct from CloudFront points of presence."
+            ],
+            "walkthrough": {
+              "title": "A cache miss and a cache hit",
+              "steps": [
+                [
+                  "First request",
+                  "The viewer requests a product image."
+                ],
+                [
+                  "Edge cache",
+                  "If the image is absent, CloudFront follows its configured cache/origin path."
+                ],
+                [
+                  "Origin response",
+                  "The origin returns the object; eligible content may be cached."
+                ],
+                [
+                  "Later request",
+                  "If the image is cached and usable, the edge returns it without fetching the origin again."
+                ]
+              ],
+              "note": "The path may include regional edge caches. Cache behavior depends on policies, freshness and request characteristics."
+            }
+          }
         },
         {
           "id": "resilience-scaling",
@@ -412,8 +744,135 @@ const CLF_CURRICULUM = {
             {
               "title": "Amazon EC2 Auto Scaling",
               "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+            },
+            {
+              "title": "AWS — availability and recovery objectives",
+              "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html"
             }
-          ]
+          ],
+          "reference": {
+            "lead": "A resilient application needs enough capacity and a design that continues or recovers when components fail. Scaling and reliability solve related but different problems.",
+            "terms": [
+              [
+                "Scale up",
+                "Increase resources of one machine."
+              ],
+              [
+                "Scale out",
+                "Add machines or workers."
+              ],
+              [
+                "Elasticity",
+                "Adjust resources up or down to changing demand."
+              ],
+              [
+                "Availability",
+                "Fraction of time or requests for which a workload meets its agreed function."
+              ],
+              [
+                "Fault tolerance",
+                "Continue operating despite anticipated component failures."
+              ],
+              [
+                "RTO",
+                "Target maximum interruption duration after a disaster."
+              ],
+              [
+                "RPO",
+                "Target maximum age of the recoverable data after a disaster."
+              ]
+            ],
+            "tables": [
+              {
+                "title": "Commonly confused concepts",
+                "headers": [
+                  "Term",
+                  "What changes",
+                  "Example"
+                ],
+                "rows": [
+                  [
+                    "Scalability",
+                    "Capacity supported by design",
+                    "Add web workers as user traffic grows"
+                  ],
+                  [
+                    "Elasticity",
+                    "Capacity provisioned over time",
+                    "Add and remove workers with traffic"
+                  ],
+                  [
+                    "Load balancing",
+                    "Distribution of work",
+                    "Route requests to healthy targets"
+                  ],
+                  [
+                    "High availability",
+                    "Exposure to downtime",
+                    "Redundant instances across AZs"
+                  ],
+                  [
+                    "Disaster recovery",
+                    "Restoration after major disruption",
+                    "Restore and validate from a recovery copy"
+                  ]
+                ]
+              },
+              {
+                "title": "Recovery timeline",
+                "headers": [
+                  "Target",
+                  "Question to ask",
+                  "Illustration"
+                ],
+                "rows": [
+                  [
+                    "RTO",
+                    "How long can the application be down?",
+                    "Restore within 60 minutes"
+                  ],
+                  [
+                    "RPO",
+                    "How much recent data can be lost?",
+                    "Recover data no older than 15 minutes"
+                  ]
+                ]
+              }
+            ],
+            "summary": [
+              "Scale up means a larger resource; scale out means more resources.",
+              "A load balancer distributes work; scaling changes capacity.",
+              "Redundancy needs failure-aware routing and a state/data strategy.",
+              "Backups support recovery but do not automatically keep a service available.",
+              "RTO concerns downtime; RPO concerns data loss."
+            ],
+            "walkthrough": {
+              "title": "An application server fails",
+              "steps": [
+                [
+                  "Normal state",
+                  "Two application workers handle requests."
+                ],
+                [
+                  "Failure",
+                  "One worker stops responding."
+                ],
+                [
+                  "Detection",
+                  "Configured health checks detect the unhealthy target."
+                ],
+                [
+                  "Routing",
+                  "Traffic is directed to healthy capacity."
+                ],
+                [
+                  "Recovery",
+                  "Replace failed capacity and verify the workload is healthy."
+                ]
+              ],
+              "note": "The remaining worker must have sufficient capacity; if not, some requests may still fail. This is why failure capacity and monitoring matter."
+            }
+          }
         },
         {
           "id": "cloud-economics",
@@ -543,7 +1002,125 @@ const CLF_CURRICULUM = {
               "title": "AWS — six advantages of cloud computing",
               "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
             }
-          ]
+          ],
+          "reference": {
+            "lead": "Cloud economics is about the cost of delivering business value, not just the price of a server. Compare equivalent workload outcomes and measure actual usage.",
+            "terms": [
+              [
+                "CapEx",
+                "Investment in long-lived assets, such as purchased equipment."
+              ],
+              [
+                "OpEx",
+                "Ongoing operating expenditure."
+              ],
+              [
+                "TCO",
+                "Total cost of ownership across a defined period."
+              ],
+              [
+                "Rightsizing",
+                "Select resource capacity appropriate to observed requirements."
+              ],
+              [
+                "BYOL",
+                "Use eligible existing licenses subject to their terms."
+              ],
+              [
+                "Economies of scale",
+                "Lower unit costs potentially achieved through aggregated provider operations."
+              ]
+            ],
+            "tables": [
+              {
+                "title": "Compare the full cost",
+                "headers": [
+                  "On-premises considerations",
+                  "Cloud considerations"
+                ],
+                "rows": [
+                  [
+                    "Hardware purchase or lease",
+                    "Compute usage and commitments"
+                  ],
+                  [
+                    "Power, cooling and physical facilities",
+                    "Storage, networking and service charges"
+                  ],
+                  [
+                    "Hardware and software maintenance",
+                    "Service configuration and application operations"
+                  ],
+                  [
+                    "Software licenses",
+                    "License-included charges or eligible BYOL"
+                  ],
+                  [
+                    "Capacity held for growth",
+                    "Idle resources, overprovisioning and scaling policies"
+                  ]
+                ]
+              },
+              {
+                "title": "Cost decision clues",
+                "headers": [
+                  "Clue",
+                  "Concept"
+                ],
+                "rows": [
+                  [
+                    "Avoid large upfront infrastructure purchases",
+                    "Variable expense"
+                  ],
+                  [
+                    "Many customers share provider infrastructure",
+                    "Economies of scale"
+                  ],
+                  [
+                    "Oversized instance underuses resources",
+                    "Rightsizing"
+                  ],
+                  [
+                    "Repeatable deployments and automatic shutdown",
+                    "Automation"
+                  ],
+                  [
+                    "Use an existing eligible software license",
+                    "BYOL"
+                  ]
+                ]
+              }
+            ],
+            "summary": [
+              "Usage-based cloud cost can vary with demand; some commitments create fixed obligations.",
+              "TCO includes people, licenses, migration, networking, facilities and operations.",
+              "Rightsizing requires performance measurements and business requirements.",
+              "Stopping compute does not necessarily stop storage or networking charges.",
+              "Always check license terms and current official pricing."
+            ],
+            "walkthrough": {
+              "title": "Review a monthly compute bill",
+              "steps": [
+                [
+                  "Measure",
+                  "Record running hours and required service hours."
+                ],
+                [
+                  "Compare",
+                  "At a fictional $0.10/hour, 720 hours cost $72; 176 hours cost $17.60."
+                ],
+                [
+                  "Decide",
+                  "If the workload is genuinely non-production, schedule shutdown outside required hours."
+                ],
+                [
+                  "Verify",
+                  "Check remaining storage/network charges and whether service requirements are met."
+                ]
+              ],
+              "note": "Illustrative prices only. Actual AWS rates depend on Region, service, usage, purchase option and other charges."
+            }
+          }
         },
         {
           "id": "well-architected",
@@ -679,8 +1256,144 @@ const CLF_CURRICULUM = {
             {
               "title": "AWS Well-Architected Framework",
               "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/"
+            },
+            {
+              "title": "AWS — Well-Architected overview",
+              "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/waf.html"
             }
-          ]
+          ],
+          "reference": {
+            "lead": "Well-Architected is a method for asking whether a workload meets business requirements across six distinct but overlapping architectural qualities.",
+            "terms": [
+              [
+                "Workload",
+                "A collection of components delivering a business function."
+              ],
+              [
+                "Pillar",
+                "An area of architectural best practices."
+              ],
+              [
+                "Trade-off",
+                "A deliberate decision balancing competing constraints."
+              ],
+              [
+                "Runbook",
+                "Documented steps for a routine or incident response operation."
+              ],
+              [
+                "Least privilege",
+                "Grant only the access required to perform a task."
+              ]
+            ],
+            "tables": [
+              {
+                "title": "All six pillars",
+                "headers": [
+                  "Pillar",
+                  "Primary concern",
+                  "Example"
+                ],
+                "rows": [
+                  [
+                    "Operational excellence",
+                    "Effective operations and continuous improvement",
+                    "Monitoring, runbooks, small reversible releases"
+                  ],
+                  [
+                    "Security",
+                    "Protect identities, systems and information",
+                    "Least privilege and encryption"
+                  ],
+                  [
+                    "Reliability",
+                    "Correct function and recovery from failures",
+                    "Redundant components and recovery testing"
+                  ],
+                  [
+                    "Performance efficiency",
+                    "Use suitable resources to meet performance needs",
+                    "Load tests and resource selection"
+                  ],
+                  [
+                    "Cost optimization",
+                    "Deliver value without unnecessary spending",
+                    "Remove idle resources and choose economical capacity"
+                  ],
+                  [
+                    "Sustainability",
+                    "Reduce workload environmental impacts",
+                    "Improve utilization and eliminate needless work"
+                  ]
+                ]
+              },
+              {
+                "title": "Distinguish the primary objective",
+                "headers": [
+                  "Scenario",
+                  "Most directly related pillar"
+                ],
+                "rows": [
+                  [
+                    "Test restoration after failure",
+                    "Reliability"
+                  ],
+                  [
+                    "Improve incident procedures",
+                    "Operational excellence"
+                  ],
+                  [
+                    "Meet latency targets efficiently",
+                    "Performance efficiency"
+                  ],
+                  [
+                    "Restrict application permissions",
+                    "Security"
+                  ],
+                  [
+                    "Reduce unnecessary monthly expense",
+                    "Cost optimization"
+                  ],
+                  [
+                    "Reduce unnecessary processing to lower environmental impact",
+                    "Sustainability"
+                  ]
+                ]
+              }
+            ],
+            "summary": [
+              "The six pillars are operational excellence, security, reliability, performance efficiency, cost optimization and sustainability.",
+              "Well-Architected evaluates a workload; it is not an automatic repair service.",
+              "A single improvement can support multiple pillars. Identify the primary objective in exam scenarios.",
+              "Security and operational practices remain essential even when optimizing costs or performance."
+            ],
+            "walkthrough": {
+              "title": "Review a payment API",
+              "steps": [
+                [
+                  "Identify requirements",
+                  "Transactions must be secure, correct and responsive."
+                ],
+                [
+                  "Examine failure modes",
+                  "Look for single points of failure and test recovery."
+                ],
+                [
+                  "Examine operations",
+                  "Verify monitoring, deployment procedures and permissions."
+                ],
+                [
+                  "Balance efficiency",
+                  "Measure latency, cost and avoidable resource use."
+                ],
+                [
+                  "Improve",
+                  "Prioritize risks, implement changes and measure results."
+                ]
+              ],
+              "note": "Use the framework as an ongoing review process rather than a one-time checklist."
+            }
+          }
         },
         {
           "id": "cloud-adoption",
@@ -813,8 +1526,154 @@ const CLF_CURRICULUM = {
             {
               "title": "AWS — seven migration strategies",
               "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+            },
+            {
+              "title": "AWS — Migration Lens",
+              "url": "https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/migration-lens.html"
             }
-          ]
+          ],
+          "reference": {
+            "lead": "AWS CAF focuses on an organization's ability to adopt cloud; migration strategies describe what to do with individual workloads.",
+            "terms": [
+              [
+                "AWS CAF",
+                "Cloud Adoption Framework: guidance for organizational transformation."
+              ],
+              [
+                "Application portfolio",
+                "Inventory of applications and their dependencies."
+              ],
+              [
+                "Migration wave",
+                "A group of workloads migrated together in a planned sequence."
+              ],
+              [
+                "Cutover",
+                "Switch production traffic or users to a destination environment."
+              ],
+              [
+                "Replication lag",
+                "Delay between changes in the source and their arrival at a replica."
+              ],
+              [
+                "Rollback",
+                "A planned way to return to a safe previous state."
+              ]
+            ],
+            "tables": [
+              {
+                "title": "Six CAF perspectives",
+                "headers": [
+                  "Perspective",
+                  "Main focus"
+                ],
+                "rows": [
+                  [
+                    "Business",
+                    "Business outcomes and value"
+                  ],
+                  [
+                    "People",
+                    "Skills, organizational readiness and change"
+                  ],
+                  [
+                    "Governance",
+                    "Risk, oversight and decision processes"
+                  ],
+                  [
+                    "Platform",
+                    "Cloud foundations and workload delivery"
+                  ],
+                  [
+                    "Security",
+                    "Protection of workloads and information"
+                  ],
+                  [
+                    "Operations",
+                    "Operational delivery and service health"
+                  ]
+                ]
+              },
+              {
+                "title": "Seven migration strategies",
+                "headers": [
+                  "Strategy",
+                  "Decision",
+                  "Example"
+                ],
+                "rows": [
+                  [
+                    "Retire",
+                    "Remove a workload no longer needed",
+                    "Decommission obsolete reporting app"
+                  ],
+                  [
+                    "Retain",
+                    "Keep the workload for now",
+                    "Keep a constrained legacy app on-premises"
+                  ],
+                  [
+                    "Rehost",
+                    "Move with minimal application change",
+                    "Lift and shift a VM-based application"
+                  ],
+                  [
+                    "Relocate",
+                    "Move infrastructure largely as-is",
+                    "Move a compatible virtualization environment"
+                  ],
+                  [
+                    "Repurchase",
+                    "Replace with a different product",
+                    "Adopt SaaS email"
+                  ],
+                  [
+                    "Replatform",
+                    "Optimize the platform without substantial redesign",
+                    "Move to a managed database with limited changes"
+                  ],
+                  [
+                    "Refactor / re-architect",
+                    "Substantially redesign the application",
+                    "Redesign a monolith as cloud-native services"
+                  ]
+                ]
+              }
+            ],
+            "summary": [
+              "CAF's six perspectives help organizations prepare for transformation.",
+              "CAF is not the same as the Well-Architected Framework.",
+              "Select a migration strategy per workload, based on constraints, value and risk.",
+              "Rehost, replatform and refactor differ mainly in the degree of application change.",
+              "Migration requires assessment, preparation, validation and a safe cutover; replication alone is not a migration plan."
+            ],
+            "walkthrough": {
+              "title": "Move a production database",
+              "steps": [
+                [
+                  "Assess",
+                  "Identify data size, dependencies, acceptable downtime and recovery targets."
+                ],
+                [
+                  "Prepare",
+                  "Set up destination security, networking and compatible database configuration."
+                ],
+                [
+                  "Replicate",
+                  "Copy existing data and track ongoing changes."
+                ],
+                [
+                  "Validate",
+                  "Compare data and application behavior; measure replication lag."
+                ],
+                [
+                  "Cut over",
+                  "Switch application connectivity under a controlled plan and monitor; roll back if required."
+                ]
+              ],
+              "note": "The exact tooling and method depend on database engines and constraints. Detailed AWS migration services belong in later weeks."
+            }
+          }
         }
       ],
       "checkpoint": [
