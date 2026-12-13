@@ -23,10 +23,14 @@ Original local SVG illustrations and brand mark in `assets/`; technology marks f
 
 ## AWS CLF-C02 curriculum
 
-`content/clf-c02.js` contains the six-week roadmap, Week 1 lessons, official source links, original questions and recall cards. `learning.js` renders weekly navigation, lessons, quiz scoring, mastery, local progress, revision scheduling and a demand simulation. A best score of 80% marks a published topic mastered; week completion also requires the checkpoint. Progress is browser-local, not a prediction of the official scaled score. Weeks 2–6 are outlines only.
+`content/clf-c02.js` contains the roadmap and Week 1; `content/clf-c02-week2.js` through `content/clf-c02-week6.js` contain the remaining lessons, official source links, original questions and recall cards. `learning.js` renders weekly navigation, lessons, quiz scoring, mastery, local progress, revision scheduling and a demand simulation. A best score of 80% marks a published topic mastered; week completion also requires the checkpoint. Progress is browser-local, not a prediction of the official scaled score. All six weeks are now published.
 
 Early successful retakes do not advance the review interval. The revision center includes recent attempt history, missed questions, and weekly checkpoint review. The latest 30 attempts per assessment are retained in the browser.
 
 ## Reading, reference and quizzes
 
-The Learn tab is a dedicated reader with topic navigation, interactive walkthroughs, comparison tables, glossary, references and independent read status. The Revision tab includes compact per-topic reference pages. Quizzes are separate routes and preserve the existing question order and progress keys. The first lesson has been expanded from fundamentals; Week 1's six topics have structured reference material. Weeks 2–6 are still plans. Original study material, not an official AWS course.
+The Learn tab is a dedicated reader with topic navigation, interactive walkthroughs, comparison tables, glossary, references and independent read status. The Revision tab includes compact per-topic reference pages. Quizzes are separate routes and preserve the existing question order and progress keys. The first lesson has been expanded from fundamentals; Week 1's six topics have structured reference material. All 34 lessons include reference material and guided walkthroughs. Original study material, not an official AWS course.
+
+## Full curriculum and timed exam
+
+34 lessons, 170 topic questions, 46 weekly checkpoint questions, and a separate 65-question timed mock (281 questions total). All 19 official CLF-C02 task statements are mapped to lessons on the course roadmap. Scope reviewed 2026-12-14. The 90-minute mock supports question navigation, flags, locally saved unfinished attempts, automatic submission on timeout while open, and per-domain review after submission. All 65 practice questions are scored; these raw percentages are not AWS scaled scores. The 90% study target is a personal benchmark, not an official pass mark. No account or paid AWS resources are required to read or take quizzes.
