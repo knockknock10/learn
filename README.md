@@ -34,3 +34,7 @@ The Learn tab is a dedicated reader with topic navigation, interactive walkthrou
 ## Full curriculum and timed exam
 
 34 lessons, 170 topic questions, 46 weekly checkpoint questions, and a separate 65-question timed mock (281 questions total). All 19 official CLF-C02 task statements are mapped to lessons on the course roadmap. Scope reviewed 2026-12-14. The 90-minute mock supports question navigation, flags, locally saved unfinished attempts, automatic submission on timeout while open, and per-domain review after submission. All 65 practice questions are scored; these raw percentages are not AWS scaled scores. The 90% study target is a personal benchmark, not an official pass mark. No account or paid AWS resources are required to read or take quizzes.
+
+## Visual learning and coverage audit
+
+34 locally hosted original SVG concept maps, eight additional interactive browser-only models (plus the original capacity simulation), and 34 open-ended teach-back prompts in Revision. All quantitative model rates are illustrative, not real pricing. The roadmap includes a searchable mapping of 111 named entries from the current English official in-scope service list reviewed 2026-12-14, alongside the 19 task statements. The published AWS list is not exhaustive. No paid AWS resources are required. Diagrams are simplified teaching models, not deployment blueprints.
