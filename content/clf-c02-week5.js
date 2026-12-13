@@ -1183,7 +1183,8 @@ CLF_CURRICULUM.weeks[4] = {
           "paragraphs": [
             "The current CLF-C02 guide and AWS Support documentation list Basic, AWS Business Support+, AWS Enterprise Support and AWS Unified Operations. Basic is included for AWS customers and provides account/billing assistance, self-service resources and service health information; it does not provide the same technical case access as paid plans.",
             "Business Support+ is the current paid baseline recommended by AWS for production workloads, offering technical support access and enhanced features. Enterprise Support adds capabilities and more proactive expert guidance for business-critical workloads. Unified Operations targets mission-critical operations requiring additional resilience and application-specific expertise.",
-            "Do not memorize stale lists as current. As checked December 2026, AWS announces the discontinuation of Developer Support and legacy Business Support on January 1, 2027. Existing eligible customers may still encounter older plans during transition. Confirm current plan terms and pricing on AWS; do not purchase support for this study course."
+            "Do not memorize stale lists as current. As checked December 2026, AWS announces the discontinuation of Developer Support, legacy Business Support and Enterprise On-Ramp on January 1, 2027 (these plans remain available in AWS GovCloud (US)). Existing eligible customers may still encounter older plans during transition. Confirm current plan terms and pricing on AWS; do not purchase support for this study course.",
+            "AWS's transition notice also covers Enterprise On-Ramp: customers transition to Enterprise Support during 2026 or by the announced end of support on January 1, 2027. Developer Support, legacy Business Support and Enterprise On-Ramp remain available in AWS GovCloud (US). The current English exam guide prioritizes Basic, Business Support+, Enterprise Support and Unified Operations."
           ]
         },
         {
@@ -1336,6 +1337,10 @@ CLF_CURRICULUM.weeks[4] = {
         {
           "title": "AWS Support FAQ and transition details",
           "url": "https://aws.amazon.com/premiumsupport/faqs/"
+        },
+        {
+          "title": "AWS Support legacy plans transition notice",
+          "url": "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html"
         }
       ],
       "reference": {
@@ -1365,8 +1370,8 @@ CLF_CURRICULUM.weeks[4] = {
                 "Mission-critical operations and enhanced application-specific assistance"
               ],
               [
-                "Developer / legacy Business",
-                "Older plans with announced January 1, 2027 discontinuation"
+                "Developer / legacy Business / Enterprise On-Ramp",
+                "Discontinue January 1, 2027 outside AWS GovCloud (US); transition terms vary"
               ]
             ]
           },
@@ -1444,7 +1449,7 @@ CLF_CURRICULUM.weeks[4] = {
         ],
         "summary": [
           "Use the current support plan list: Basic, Business Support+, Enterprise Support and Unified Operations.",
-          "Legacy Developer and Business Support have announced discontinuation on January 1, 2027.",
+          "Developer, legacy Business and Enterprise On-Ramp end January 1, 2027 outside AWS GovCloud (US).",
           "Support Center manages cases; Health describes AWS events; Trusted Advisor offers recommendations.",
           "Use official documentation, Prescriptive Guidance and re:Post appropriately.",
           "Marketplace and partners provide eligible products/services; report suspected abuse to Trust and Safety."

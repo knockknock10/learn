@@ -1,4 +1,4 @@
-/* Original learning material. Official reference links are included per lesson. */
+/* Original learning material. Official references per lesson. */
 const CLF_CURRICULUM = {
   "course": "aws/cloud-practitioner",
   "version": 1,
@@ -384,6 +384,13 @@ const CLF_CURRICULUM = {
                 "For an India-facing app, start by checking suitable Regions, legal and organizational constraints, supported services, latency measurements and estimated cost. For resilience, design across fault domains; for global static-content latency, consider a CDN. Multi-Region is not always needed: it adds replication, consistency and operational complexity.",
                 "A second Region may be justified by regional disaster recovery, business continuity, geographic latency or data-sovereignty requirements. It adds replication, failover, networking and operational complexity. Multiple AZs isolate many infrastructure failures within one Region; they are designed without shared single points of failure, but this does not promise that an application can never have shared dependencies or experience correlated disruptions."
               ]
+            },
+            {
+              "heading": "Reason from the failure boundary",
+              "paragraphs": [
+                "Imagine two identical API servers, one in each AZ, each able to handle 100 requests per second in a simplified model. Both can serve 150 requests per second together, but after one AZ fails the surviving server cannot handle that demand. Multi-AZ deployment improves fault isolation; enough surviving capacity, health-aware routing and available data are also necessary.",
+                "A Region-wide disruption has a different failure scope. A multi-Region recovery plan needs a usable application environment, data recovery or replication, routing and operational procedures. More AZs in one Region do not solve that scenario. CloudFront can deliver eligible cached content but is not a substitute for a recovery database."
+              ]
             }
           ],
           "example": "An online store serves customers in India and Europe. Host the application in a suitable Region, deploy app servers across multiple AZs, and use CloudFront to deliver cacheable product images closer to users. This solves different problems: AZ redundancy improves resilience; edge caching reduces repeated origin fetches.",
@@ -641,6 +648,14 @@ const CLF_CURRICULUM = {
               "heading": "Distribute load and remove bottlenecks",
               "paragraphs": [
                 "A load balancer routes incoming traffic among healthy targets. Auto Scaling changes target capacity; a load balancer alone does not add servers. An application may have elastic compute but a saturated database; always examine the whole request path."
+              ]
+            },
+            {
+              "heading": "Derive capacity and recovery objectives",
+              "paragraphs": [
+                "One worker serves 100 requests per second. A larger worker serving 200 illustrates scaling up; adding a second worker illustrates scaling out. Automatically adding and removing workers as demand changes illustrates elasticity. Real scaling is not perfectly linear: startup, shared state, quotas and other dependencies matter.",
+                "If three workers handle 100 requests/s each but the shared database handles only 180, adding a fourth worker does not fix the database bottleneck. Measure the constrained dependency before selecting query optimization, caching or additional capacity. Load balancing distributes work; it does not create capacity.",
+                "If an outage begins at 10:00 and service returns at 10:35, recovery took 35 minutes. If the last recoverable data is from 09:55, five minutes of recent data may be lost. Compare those actual outcomes with the RTO and RPO targets respectively. Availability concerns usable service; durability concerns retained data. Redundancy and backups solve different parts of the problem."
               ]
             }
           ],
@@ -907,6 +922,14 @@ const CLF_CURRICULUM = {
               "paragraphs": [
                 "Pay-as-you-go reduces the need for large upfront hardware purchases. Commitments may reduce effective cost for predictable usage but trade away flexibility. Interruptible capacity may suit fault-tolerant batch jobs, not workloads unable to withstand interruption. Detailed AWS pricing options come in Week 5."
               ]
+            },
+            {
+              "heading": "Work through a total cost comparison",
+              "paragraphs": [
+                "Illustrative numbers only: equipment costs $12,000 for three years, plus $2,400 annually for facilities and maintenance. This portion of three-year ownership totals $19,200. A cloud alternative costs $400 per month for compute and $100 for other resources: $18,000 over 36 months. Neither is automatically better; include staff, licenses, migration, downtime, resilience and other charges when comparing equivalent requirements.",
+                "A development server is needed for 176 hours in a month. At a fictional $0.10/hour, 720 hours of continuous use costs $72; 176 hours costs $17.60 before other charges. Avoiding unused runtime is the source of savings. Storage and networking may still be billed.",
+                "Economies of scale concern provider unit economics; rightsizing matches resource configuration to observed needs; elasticity adjusts capacity over time. Automation can help both consistency and waste reduction, but these ideas answer different questions."
+              ]
             }
           ],
           "example": "Illustrative calculation (not actual AWS pricing): a VM costs $0.10 per hour. Running 24×30 hours costs $72; using it 8 hours per weekday for 22 days costs $17.60, before storage, networking and taxes. Difference: $54.40. The lesson is to match uptime to requirements, not assume all charges stop with compute.",
@@ -1161,6 +1184,14 @@ const CLF_CURRICULUM = {
               "heading": "Trade-offs and overlap",
               "paragraphs": [
                 "One action may support several pillars. A smaller appropriately sized instance can improve cost and sustainability; health checks can support operational excellence and reliability. On exam questions, identify the stated primary objective rather than matching a keyword blindly."
+              ]
+            },
+            {
+              "heading": "Review a workload through all six lenses",
+              "paragraphs": [
+                "Consider an API that accepts report jobs and uses background workers to store results. Operational excellence asks whether releases are repeatable and alerts actionable. Security asks whether access is scoped and sensitive data protected. Reliability asks whether failed workers can be replaced and data recovered.",
+                "Performance efficiency asks whether the system meets latency and throughput requirements with appropriate resources. Cost optimization asks whether the same business value can be delivered without unnecessary expenditure. Sustainability asks whether avoidable environmental impacts can be reduced.",
+                "One change may improve several pillars. More efficient code may reduce latency, expense and resource consumption. Identify the primary objective in the question, then explain overlaps. The Well-Architected Framework is a review method, not an automatic repair mechanism; the Well-Architected Tool helps record and manage reviews."
               ]
             }
           ],
@@ -1427,6 +1458,14 @@ const CLF_CURRICULUM = {
               "heading": "Migration sequence and data",
               "paragraphs": [
                 "Assess the application portfolio, dependencies and business goals. Prepare accounts, access controls, networking and migration processes. Migrate in waves, validate the application and plan rollback. Database replication can reduce cutover downtime, but validation, replication lag and a controlled cutover still matter."
+              ]
+            },
+            {
+              "heading": "Reason about organizational and workload changes",
+              "paragraphs": [
+                "A migration can fail despite sound server replication if employees lack skills, decisions have no owner or compliance responsibilities are unclear. CAF addresses organizational readiness: People concerns skills/change, Governance concerns decision rights and risk, Platform concerns technical foundations, and the other perspectives cover business outcomes, security and operations.",
+                "Classify individual workloads before selecting a strategy: retire an obsolete tool; retain a workload with unresolved constraints; rehost a VM with minimal changes; relocate a compatible virtualized environment; repurchase email as SaaS; replatform to a managed database with limited changes; refactor when a substantial redesign is justified.",
+                "Database migration requires compatibility checks, dependency analysis, data reconciliation and a controlled cutover. Replication can reduce downtime but does not guarantee correctness. Older guides may mention offline Snowball transfer; the current English guide no longer lists Snow Family in scope. Check service availability for real projects."
               ]
             }
           ],

@@ -544,7 +544,9 @@ CLF_CURRICULUM.weeks[1] = {
           "heading": "1. Root user and account recovery",
           "paragraphs": [
             "The root user of a conventional AWS account is the initial highly privileged account identity. It can perform special account-level tasks that ordinary administrators cannot, including certain root credential/account changes. Exact root-only operations depend on account type and AWS account-management features; consult the current root-task list.",
-            "Protect root sign-in and email recovery mechanisms, configure MFA, avoid root access keys and use a separate administrative identity for daily tasks. For AWS Organizations member accounts, centralized root access can remove long-term root credentials and enable scoped privileged sessions for supported tasks. Some operations still require root credentials or account recovery."
+            "Protect root sign-in and email recovery mechanisms, configure MFA, avoid root access keys and use a separate administrative identity for daily tasks. For AWS Organizations member accounts, centralized root access can remove long-term root credentials and enable scoped privileged sessions for supported tasks. Some operations still require root credentials or account recovery.",
+            "Concrete root-required examples in a conventional standalone account include changing the root email or password, closing the standalone account, restoring permissions after the only IAM administrator locks themselves out, and initially enabling IAM access to the Billing and Cost Management console. AWS also documents special S3/SQS policy recovery and MFA Delete operations. Routine EC2 provisioning and ordinary IAM administration do not normally require root.",
+            "Centralized root access and account-management features change some boundaries for Organizations member accounts: authorized administrators can close member accounts centrally and supported privileged sessions can recover a resource policy that denies all principals. Consult the official root-required task list for exceptions; not all account settings require root."
           ]
         },
         {
@@ -778,7 +780,8 @@ CLF_CURRICULUM.weeks[1] = {
           "Use temporary credentials for human and workload access when possible.",
           "Identity Center is for workforce access; Cognito is commonly used for application users.",
           "Secrets Manager stores and rotates supported secrets; Parameter Store manages configuration.",
-          "IAM account password policies govern IAM user console passwords, not root passwords or API access keys."
+          "IAM account password policies govern IAM user console passwords, not root passwords or API access keys.",
+          "Know examples of standalone-account root-required operations and the member-account exceptions."
         ],
         "walkthrough": {
           "title": "An employee accesses a development account",
