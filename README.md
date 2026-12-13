@@ -24,3 +24,5 @@ Original local SVG illustrations and brand mark in `assets/`; technology marks f
 ## AWS CLF-C02 curriculum
 
 `content/clf-c02.js` contains the six-week roadmap, Week 1 lessons, official source links, original questions and recall cards. `learning.js` renders weekly navigation, lessons, quiz scoring, mastery, local progress, revision scheduling and a demand simulation. A best score of 80% marks a published topic mastered; week completion also requires the checkpoint. Progress is browser-local, not a prediction of the official scaled score. Weeks 2–6 are outlines only.
+
+Early successful retakes do not advance the review interval. The revision center includes recent attempt history, missed questions, and weekly checkpoint review. The latest 30 attempts per assessment are retained in the browser.
