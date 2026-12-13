@@ -1,4 +1,4 @@
-/* Original Week 4 curriculum; service scope checked 2026-12-14. */
+/* Original Week 4 curriculum. */
 CLF_CURRICULUM.weeks[3] = {
   "id": "week-4",
   "title": "AWS services & operations",
@@ -1475,7 +1475,8 @@ CLF_CURRICULUM.weeks[3] = {
           "heading": "4. Assistance and current names",
           "paragraphs": [
             "Amazon Q is the service family listed in the current exam guide for AI-powered assistance. Recognize developer and business-assistance capabilities where offered; exact branding/features and availability evolve. AWS Quick integrates business analytics and AI-assisted workflows; its Quick Sight capability addresses visualization.",
-            "Some older study guides emphasize Amazon Kendra for enterprise search; it is absent from the current in-scope list checked December 2026. Learn current priorities first. Broader generative AI and services beyond the current list are engineering extensions rather than assumed CLF-C02 requirements."
+            "Some older study guides emphasize Amazon Kendra for enterprise search; it is absent from the current in-scope list checked December 2026. Learn current priorities first. Broader generative AI and services beyond the current list are engineering extensions rather than assumed CLF-C02 requirements.",
+            "Older CLF-C02 material may refer to Amazon Kendra, a managed enterprise search service that helps users discover information across supported document sources. Its search purpose differs from Lex's conversational intents and Textract's document extraction. Kendra is not listed in the current English in-scope snapshot; know its historical role when reading older material."
           ]
         },
         {
@@ -1612,6 +1613,10 @@ CLF_CURRICULUM.weeks[3] = {
         {
           "title": "Amazon Q",
           "url": "https://aws.amazon.com/q/"
+        },
+        {
+          "title": "Amazon Kendra overview",
+          "url": "https://docs.aws.amazon.com/kendra/latest/dg/what-is-kendra.html"
         }
       ],
       "reference": {
@@ -1769,7 +1774,8 @@ CLF_CURRICULUM.weeks[3] = {
           "heading": "3. Frontend deployment",
           "paragraphs": [
             "AWS Amplify provides tools and managed capabilities for building and hosting supported frontend web applications, including deployment from source workflows and backend integrations. It can simplify getting a frontend online, while you still own app code, authentication design and configuration.",
-            "AWS AppSync is a managed API service associated with GraphQL and real-time application data capabilities in older course material; it is absent from the current in-scope list checked December 2026. Treat it as optional context, not a priority over Amplify and API Gateway for the current exam."
+            "AWS AppSync is a managed API service associated with GraphQL and real-time application data capabilities in older course material; it is absent from the current in-scope list checked December 2026. Treat it as optional context, not a priority over Amplify and API Gateway for the current exam.",
+            "For context, AppSync can expose managed GraphQL APIs and real-time application data capabilities, while Amplify supports frontend application development/deployment and API Gateway manages supported APIs. Older exam resources may emphasize AppSync; prioritize the current guide and understand why these products are not identical."
           ]
         },
         {
@@ -1904,6 +1910,10 @@ CLF_CURRICULUM.weeks[3] = {
         {
           "title": "AWS IoT Core",
           "url": "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html"
+        },
+        {
+          "title": "AWS AppSync documentation",
+          "url": "https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html"
         }
       ],
       "reference": {

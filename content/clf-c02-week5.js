@@ -1,4 +1,4 @@
-/* Original Week 5 curriculum; current plan terminology verified 2026-12-14. */
+/* Original Week 5 curriculum. */
 CLF_CURRICULUM.weeks[4] = {
   "id": "week-5",
   "title": "Billing, pricing & support",
@@ -1198,7 +1198,8 @@ CLF_CURRICULUM.weeks[4] = {
           "paragraphs": [
             "The AWS Partner Network (APN) includes organizations such as independent software vendors (ISVs) and system integrators that build products and provide consulting/implementation services. Partners may gain access to training, certification, events and other program benefits, subject to eligibility. Select a partner based on verified capabilities, terms and project needs.",
             "AWS Marketplace provides a catalog for discovering, procuring and managing eligible third-party software, data and services. Marketplace capabilities can help procurement governance, entitlements and cost management. Third-party purchases may create charges and separate terms; Marketplace is not a blanket free software library.",
-            "AWS Professional Services can provide structured engagements for transformation and implementation. AWS solutions architects can offer architecture guidance appropriate to their role and relationship. Distinguish assistance and advisory services from the customer's own responsibility to implement and operate the workload."
+            "AWS Professional Services can provide structured engagements for transformation and implementation. AWS solutions architects can offer architecture guidance appropriate to their role and relationship. Distinguish assistance and advisory services from the customer's own responsibility to implement and operate the workload.",
+            "Partner benefits can include training, certification support, partner events and eligible volume-based commercial incentives. Benefits depend on program membership, path, agreements and eligibility; they are not a guaranteed discount for every partner or customer. Enterprise On-Ramp appears in older support materials and should be recognized as a legacy offering, not an additional tier in the current guide's four-option list."
           ]
         },
         {
@@ -1331,6 +1332,10 @@ CLF_CURRICULUM.weeks[4] = {
         {
           "title": "AWS Professional Services",
           "url": "https://aws.amazon.com/professional-services/"
+        },
+        {
+          "title": "AWS Support FAQ and transition details",
+          "url": "https://aws.amazon.com/premiumsupport/faqs/"
         }
       ],
       "reference": {

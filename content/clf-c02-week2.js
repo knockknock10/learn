@@ -1,4 +1,4 @@
-/* Original Week 2 curriculum; official AWS references per topic. */
+/* Original Week 2 curriculum. */
 CLF_CURRICULUM.weeks[1] = {
   "id": "week-2",
   "title": "Security & compliance",
@@ -551,7 +551,8 @@ CLF_CURRICULUM.weeks[1] = {
           "heading": "2. Factors and credentials",
           "paragraphs": [
             "A password is a knowledge factor; a security key or authenticator is a possession factor. Multi-factor authentication adds a separate verification requirement. It helps protect interactive sign-in against stolen passwords, but cannot repair an overbroad authorization policy.",
-            "Console access, API access and role sessions use different credential forms. Long-term access keys consist of an access key ID and secret access key; temporary AWS sessions also include a session token and expiration. Treat secrets as sensitive; never place them in public Git commits, client-side JavaScript or shared screenshots."
+            "Console access, API access and role sessions use different credential forms. Long-term access keys consist of an access key ID and secret access key; temporary AWS sessions also include a session token and expiration. Treat secrets as sensitive; never place them in public Git commits, client-side JavaScript or shared screenshots.",
+            "An account's IAM password policy can set length, character-type requirements, expiration and reuse rules for IAM user console passwords. It does not govern the account root password or access keys. If an IAM user password expires, existing active access keys may still work; separately manage and revoke those credentials when required. For federated users, use the identity provider's relevant policies. Prefer temporary access and phishing-resistant authentication where appropriate."
           ]
         },
         {
@@ -681,6 +682,10 @@ CLF_CURRICULUM.weeks[1] = {
         {
           "title": "Secrets Manager",
           "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+        },
+        {
+          "title": "IAM account password policy",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html"
         }
       ],
       "reference": {
@@ -772,7 +777,8 @@ CLF_CURRICULUM.weeks[1] = {
           "MFA strengthens authentication, not authorization.",
           "Use temporary credentials for human and workload access when possible.",
           "Identity Center is for workforce access; Cognito is commonly used for application users.",
-          "Secrets Manager stores and rotates supported secrets; Parameter Store manages configuration."
+          "Secrets Manager stores and rotates supported secrets; Parameter Store manages configuration.",
+          "IAM account password policies govern IAM user console passwords, not root passwords or API access keys."
         ],
         "walkthrough": {
           "title": "An employee accesses a development account",

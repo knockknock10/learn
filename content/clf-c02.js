@@ -381,7 +381,8 @@ const CLF_CURRICULUM = {
             {
               "heading": "How to choose",
               "paragraphs": [
-                "For an India-facing app, start by checking suitable Regions, legal and organizational constraints, supported services, latency measurements and estimated cost. For resilience, design across fault domains; for global static-content latency, consider a CDN. Multi-Region is not always needed: it adds replication, consistency and operational complexity."
+                "For an India-facing app, start by checking suitable Regions, legal and organizational constraints, supported services, latency measurements and estimated cost. For resilience, design across fault domains; for global static-content latency, consider a CDN. Multi-Region is not always needed: it adds replication, consistency and operational complexity.",
+                "A second Region may be justified by regional disaster recovery, business continuity, geographic latency or data-sovereignty requirements. It adds replication, failover, networking and operational complexity. Multiple AZs isolate many infrastructure failures within one Region; they are designed without shared single points of failure, but this does not promise that an application can never have shared dependencies or experience correlated disruptions."
               ]
             }
           ],
@@ -584,7 +585,8 @@ const CLF_CURRICULUM = {
               "Deploying in multiple AZs is not the same as deploying in multiple Regions.",
               "CloudFront caches eligible content; it does not replicate every database operation.",
               "Choose a Region based on measured latency, legal constraints, service support and cost.",
-              "Local Zones and Wavelength Zones are distinct from CloudFront points of presence."
+              "Local Zones and Wavelength Zones are distinct from CloudFront points of presence.",
+              "Use multiple Regions only for justified regional recovery, geographic latency, sovereignty or business continuity requirements."
             ],
             "walkthrough": {
               "title": "A cache miss and a cache hit",

@@ -35,7 +35,8 @@ CLF_CURRICULUM.weeks[2] = {
           "heading": "4. Scaling and load distribution",
           "paragraphs": [
             "Elastic Load Balancing routes incoming requests to registered healthy targets based on its configuration. An Application Load Balancer operates at HTTP/HTTPS application level, while Network Load Balancer serves transport-level workloads such as TCP or UDP. Gateway Load Balancer integrates virtual network appliances.",
-            "An EC2 Auto Scaling group manages a fleet's desired/minimum/maximum size and can add, remove or replace instances using configuration and policies. Use multiple AZs for redundancy where appropriate. A load balancer does not add servers by itself; an Auto Scaling group does not replace a database capacity plan."
+            "An EC2 Auto Scaling group manages a fleet's desired/minimum/maximum size and can add, remove or replace instances using configuration and policies. Use multiple AZs for redundancy where appropriate. A load balancer does not add servers by itself; an Auto Scaling group does not replace a database capacity plan.",
+            "AWS Auto Scaling scaling plans can coordinate scaling strategies for supported resources associated with an application, such as resources grouped by tags or CloudFormation stacks. Dynamic scaling reacts to metrics and predictive scaling can prepare eligible capacity based on forecasts. Amazon EC2 Auto Scaling specifically manages EC2 instance fleets; the broader scaling-plan concept is not an alternative to load balancing. For production design, check the current service-specific scaling capabilities and constraints."
           ]
         },
         {
@@ -156,6 +157,10 @@ CLF_CURRICULUM.weeks[2] = {
         {
           "title": "AWS Batch",
           "url": "https://aws.amazon.com/batch/"
+        },
+        {
+          "title": "How AWS Auto Scaling plans work",
+          "url": "https://docs.aws.amazon.com/autoscaling/plans/userguide/how-it-works.html"
         }
       ],
       "reference": {
@@ -236,6 +241,10 @@ CLF_CURRICULUM.weeks[2] = {
               [
                 "AWS infrastructure at customer site",
                 "Outposts"
+              ],
+              [
+                "Coordinate supported scaling plans across application resources",
+                "AWS Auto Scaling"
               ]
             ]
           }
