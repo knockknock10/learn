@@ -380,3 +380,40 @@ function transferSummary(){const r=studyRecord(TRANSFER_ID),m=studyRecord(checkp
 function engineeringLabCard(){return '<section class="panel readiness-panel"><p class="eyebrow">ENGINEERING PRACTICE · NO CLOUD ACCOUNT</p><h3>When a job runs twice</h3><p>Explore a lost queue acknowledgement, then implement an atomic idempotent Java ledger and pass five executable tests. This is an implementation exercise beyond CLF-C02.</p><a class="button" href="labs/queue-reliability.html">Open reliability lab</a></section>'}
 const previousPracticePage=practicePage;practicePage=function(){return transferSummary()+engineeringLabCard()+previousPracticePage()};
 const previousStudyOverview=studyOverview;studyOverview=function(){return previousStudyOverview()+transferSummary()+engineeringLabCard()};
+
+/* Review only recorded attempts; retain the existing assessment IDs and question order. */
+function transferReviewData(record, questions) {
+  if (!record || !Array.isArray(record.missed) || !Number.isFinite(record.last) || !questions.length) return null;
+  const missed = new Set(record.missed);
+  if (missed.size !== record.missed.length || [...missed].some(i => !Number.isInteger(i) || i < 0 || i >= questions.length)) return null;
+  if (Math.round(100 * (questions.length - missed.size) / questions.length) !== record.last) return null;
+  return {
+    domains: [1, 2, 3, 4].map(domain => {
+      const indexes = questions.map((q, i) => q.domain === domain ? i : -1).filter(i => i >= 0);
+      return { correct: indexes.filter(i => !missed.has(i)).length, total: indexes.length };
+    }),
+    missed: [...missed].sort((a, b) => a - b)
+  };
+}
+
+function transferReviewMarkup() {
+  const record = studyRecord(TRANSFER_ID);
+  const data = transferReviewData(record, CLF_TRANSFER);
+  const link = '<a class="button" href="'+STUDY_BASE+'/challenge">'+(record?'Retake challenge':'Take challenge')+'</a>';
+  let body = '<p>Attempt the challenge without notes before reviewing its answers.</p>';
+  if (record && !data) body = '<p>Detailed results are not available for this saved attempt. A new attempt will restore the breakdown.</p>';
+  if (data) {
+    const topics = allTopics().map(({topic})=>topic);
+    const schedule = Number.isFinite(record.dueAt) ? ' · '+(due(TRANSFER_ID)?'Due now':'Review '+dateLabel(record.dueAt)) : '';
+    body = '<p class="muted">Last attempt: '+record.last+'%'+schedule+'. These are raw scores on a small practice set, not an official exam prediction.</p>';
+    body += '<div class="mock-domain-grid">'+data.domains.map((d,i)=>'<div class="mock-domain"><strong>'+esc(MOCK_DOMAINS[i])+'</strong>'+progressMeter(d.correct,d.total,d.correct+' / '+d.total+' correct')+'</div>').join('')+'</div>';
+    body += data.missed.length ? '<details class="review-misses"><summary>Missed scenarios ('+data.missed.length+')</summary>'+data.missed.map(i=>{
+      const q=CLF_TRANSFER[i],topic=topics.find(t=>t.id===q.topic);
+      return '<div><strong>Q'+(i+1)+'. '+esc(q.stem)+'</strong><p><b>Correct answer:</b> '+esc(q.correct.map(j=>q.options[j]).join(' · '))+'</p><p>'+esc(q.why)+'</p>'+(topic?'<a href="'+esc(topicHref(topic))+'">Review '+esc(topic.title)+'</a>':'')+'</div>';
+    }).join('')+'</details>' : '<p>No missed scenarios on your latest attempt. Revisit these concepts after a delay; a familiar score does not establish fresh-question readiness.</p>';
+  }
+  return '<section class="panel readiness-panel"><h3>Reasoning challenge review</h3>'+body+link+'</section>';
+}
+
+const previousTransferRevision=revisionPage;
+revisionPage=function(){return previousTransferRevision()+transferReviewMarkup()};
