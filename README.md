@@ -23,7 +23,7 @@ Original local SVG illustrations and brand mark in `assets/`; technology marks f
 
 ## AWS CLF-C02 curriculum
 
-`content/clf-c02.js` contains the roadmap and Week 1; `content/clf-c02-week2.js` through `content/clf-c02-week6.js` contain the remaining lessons, official source links, original questions and recall cards. `learning.js` renders weekly navigation, lessons, quiz scoring, mastery, local progress, revision scheduling and a demand simulation. A best score of 80% marks a published topic mastered; week completion also requires the checkpoint. Progress is browser-local, not a prediction of the official scaled score. All six weeks are now published.
+`content/clf-c02.js` contains the roadmap and Week 1; `content/clf-c02-week2.js` through `content/clf-c02-week6.js` contain the remaining lessons, official source links, original questions and recall cards. `learning.js` renders weekly navigation, lessons, quiz scoring, mastery, local progress, revision scheduling and a demand simulation. A latest score of 80% marks a published topic as currently passing; week completion also requires the checkpoint. Progress is browser-local, not a prediction of the official scaled score. All six weeks are now published.
 
 Early successful retakes do not advance the review interval. The revision center includes recent attempt history, missed questions, and weekly checkpoint review. The latest 30 attempts per assessment are retained in the browser.
 
@@ -44,3 +44,7 @@ Coverage review also checks the current guide revision 1.3 (October 29, 2026), i
 ## Independent quality review
 
 See [COURSE-AUDIT.md](COURSE-AUDIT.md). The new 24-question reasoning challenge brings the original practice bank to 305 questions. Existing assessment order and keys remain unchanged. First-attempt scores are retained when known; current topic checks use the latest score, not the best. Local practice is not an official exam score.
+
+## Engineering practice
+
+[Queue reliability lab](labs/queue-reliability.html) connects the messaging lesson to a zero-cost Java 17+ coding task. The supplied `QueueLab.java` intentionally leaves `Ledger.apply` unfinished; its five tests cover first delivery, duplicate delivery, out-of-order distinct IDs, conflicting payload and concurrent retries. The browser demonstration is a simplified model, not an AWS emulator. Neither local in-memory storage nor a passing test suite proves distributed exactly-once processing.
