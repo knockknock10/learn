@@ -601,14 +601,14 @@ CLF_CURRICULUM.weeks[3] = {
         {
           "heading": "2. SQS: a queue",
           "paragraphs": [
-            "Amazon SQS is a managed message queue. A producer sends messages, and consumers retrieve them for processing. A message can be temporarily hidden by a visibility timeout while a consumer works, then deleted after successful processing. If processing fails or deletion does not occur, it may become available again.",
+            "Amazon Simple Queue Service (SQS) is a managed message queue. A producer sends messages, and consumers retrieve them for processing. A message can be temporarily hidden by a visibility timeout while a consumer works, then deleted after successful processing. If processing fails or deletion does not occur, it may become available again.",
             "Standard queues provide high-throughput delivery with at-least-once semantics and best-effort ordering. FIFO queues provide ordered message groups and deduplication behavior within documented conditions. Application side effects should still be idempotent where appropriate. A dead-letter queue can isolate repeatedly unsuccessful messages under a configured redrive policy."
           ]
         },
         {
           "heading": "3. SNS: publish/subscribe",
           "paragraphs": [
-            "Amazon SNS provides topic-based publish/subscribe messaging and supported notifications. A publisher sends to a topic, and SNS delivers messages to subscribed destinations such as SQS queues, Lambda functions or supported notification channels. Fan-out allows multiple independent consumers to receive an event.",
+            "Amazon Simple Notification Service (SNS) provides topic-based publish/subscribe messaging and notifications. A publisher sends to a topic, and SNS delivers messages to subscribed destinations such as SQS queues, Lambda functions or supported notification channels. Fan-out allows multiple independent consumers to receive an event.",
             "SNS is not interchangeable with a queue that workers poll. Combining SNS with SQS can fan out to independently buffered consumers. Delivery and subscription configurations determine behavior."
           ]
         },
@@ -1247,7 +1247,7 @@ CLF_CURRICULUM.weeks[3] = {
           "why": "Redshift is designed for data warehouse workloads."
         },
         {
-          "stem": "Which TWO service-to-purpose pairings are correct?",
+          "stem": "A data team needs streaming and distributed processing. Which TWO service pairings fit?",
           "options": [
             "Kinesis — streaming data",
             "Amazon ECR — BI dashboards",
@@ -1863,7 +1863,7 @@ CLF_CURRICULUM.weeks[3] = {
           "why": "IoT Core supports device connectivity and messaging."
         },
         {
-          "stem": "Which TWO service-to-purpose pairings are correct?",
+          "stem": "A university needs frontend hosting and managed virtual desktops. Which TWO service pairings fit?",
           "options": [
             "AWS Amplify — frontend deployment/hosting",
             "Amazon SES — block storage",

@@ -500,7 +500,7 @@ CLF_CURRICULUM.weeks[1] = {
           ]
         ],
         "summary": [
-          "IAM controls access rather than provisioning application compute.",
+          "AWS Identity and Access Management (IAM) controls who can perform actions on resources. It does not provision compute.",
           "Users may have long-term credentials; roles provide temporary sessions; groups organize users.",
           "Trust policy and permissions policy answer different questions.",
           "Implicit denial is the default; an applicable explicit denial wins.",

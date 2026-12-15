@@ -2,7 +2,7 @@
 CLF_CURRICULUM.weeks[5] = {
   "id": "week-6",
   "title": "Exam preparation",
-  "summary": "Exam reasoning, cross-domain architecture, revision strategy and an original timed 65-question mock.",
+  "summary": "Exam reasoning, cross-domain architecture, revision strategy and two original timed 65-question mocks.",
   "topics": [
     {
       "id": "exam-reasoning",
@@ -42,7 +42,7 @@ CLF_CURRICULUM.weeks[5] = {
           "heading": "5. Use the clock as a tool",
           "paragraphs": [
             "Ninety minutes across 65 questions gives about 83 seconds per question on average. A reasonable practice strategy is approximately 65 minutes for the first pass and 25 minutes for flagged or uncertain questions. Adjust this to your own reading speed. Do not spend several minutes trying to rescue one question early in the exam.",
-            "Our mock counts all 65 questions toward a raw practice score and uses an approximately domain-weighted distribution; the official exam includes unscored questions. The mock is original and does not reproduce AWS's real questions or scoring algorithm."
+            "Each mock counts all 65 questions toward a raw practice score and uses an approximately domain-weighted distribution. The official exam includes unscored questions and reports a scaled score."
           ]
         }
       ],
@@ -609,7 +609,7 @@ CLF_CURRICULUM.weeks[5] = {
           "heading": "4. Measure evidence across domains",
           "paragraphs": [
             "Track reading separately from quiz performance. Completing lessons is not the same as understanding them. Review raw practice scores by domain and identify areas where you cannot explain your choices. A balanced study plan gives particular attention to security and services because those domains carry substantial exam weight, while still covering concepts and billing.",
-            "Use original, unseen mixed questions whenever possible. This site's 65-question mock supplies a separate assessment from the topic and weekly banks. After completing it once, use later attempts as review rather than treating them as entirely unseen evidence. Additional official practice resources can provide fresh evidence."
+            "Use original, unseen mixed questions whenever possible. This site has two distinct 65-question forms with questions separate from the lesson and weekly banks. After reviewing the first form, use the other as fresh practice. Keep track of which questions you have already seen. Additional official practice resources can provide fresh evidence."
           ]
         },
         {
@@ -1846,7 +1846,7 @@ CLF_CURRICULUM.weeks[5] = {
     }
   ],
   "timedMinutes": 90,
-  "assessmentTitle": "Full mock exam",
+  "assessmentTitle": "Full mock exam A",
   "benchmark": 90
 };
 CLF_CURRICULUM.coverage = [
@@ -2012,3 +2012,10 @@ CLF_CURRICULUM.coverage = [
   ]
 ];
 CLF_CURRICULUM.scopeReviewed = '2026-12-14';
+
+// Exam-prep lessons reinforce objectives through mixed practice and study skills.
+CLF_CURRICULUM.coveragePractice = [
+  ['exam-reasoning', 'All four domains · Exam format and how to reason through the task statements'],
+  ['integrated-service-selection', '1.2 · 2.1–2.4 · 3.2–3.6 · 3.8 · 4.1–4.2 · Apply service choices, boundaries and cost trade-offs'],
+  ['revision-readiness', 'All four domains · Use domain results to diagnose mistakes and schedule review'],
+];

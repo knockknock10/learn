@@ -323,7 +323,7 @@ CLF_CURRICULUM.weeks[2] = {
           "heading": "2. Why orchestration exists",
           "paragraphs": [
             "Running a single container locally is easy. Operating dozens of replicas across hosts introduces scheduling, placement, deployment, replacement, service discovery and desired-state management. An orchestrator coordinates those tasks based on configuration.",
-            "Amazon ECS is AWS's container orchestration service. Amazon EKS provides managed Kubernetes control-plane capabilities so teams can use Kubernetes APIs and tooling. Both can run appropriate workloads on EC2-backed capacity or supported Fargate capacity. The choice depends on portability, Kubernetes skills, integration and operational complexity."
+            "Amazon Elastic Container Service (ECS) runs and coordinates containers. Amazon Elastic Kubernetes Service (EKS) provides managed Kubernetes control-plane capabilities so teams can use Kubernetes APIs and tooling. Both can run appropriate workloads on EC2-backed capacity or supported Fargate capacity. The choice depends on portability, Kubernetes skills, integration and operational complexity."
           ]
         },
         {
@@ -1476,7 +1476,7 @@ CLF_CURRICULUM.weeks[2] = {
         {
           "heading": "1. Block storage",
           "paragraphs": [
-            "Block storage presents addressable blocks that an operating system can format as a file system or use directly. Amazon EBS provides persistent block volumes for EC2 within the relevant AZ. Volumes can be detached or attached subject to supported configurations; root-volume deletion depends on termination settings.",
+            "Block storage presents addressable blocks that an operating system can format as a file system or use directly. Amazon Elastic Block Store (EBS) provides persistent block volumes for EC2 within the relevant AZ. Volumes can be detached or attached subject to supported configurations; root-volume deletion depends on termination settings.",
             "EBS volume types differ in performance and cost, including SSD-oriented general-purpose and provisioned IOPS types and throughput-oriented HDD types for appropriate workloads. EBS snapshots back up volume data and can be used to create new volumes, including supported cross-AZ restore paths. A snapshot is not a continuously running database replica."
           ]
         },
@@ -1489,7 +1489,7 @@ CLF_CURRICULUM.weeks[2] = {
         {
           "heading": "3. Shared file storage",
           "paragraphs": [
-            "Amazon EFS is managed elastic file storage accessed through NFS for supported Linux-compatible workloads. Multiple compatible clients can mount the file system and share files. Regional and One Zone configurations have different resilience properties.",
+            "Amazon Elastic File System (EFS) offers managed file storage accessed through the Network File System (NFS) protocol for supported Linux-compatible workloads. Multiple compatible clients can mount the file system and share files. Regional and One Zone configurations have different resilience properties.",
             "Amazon FSx provides managed file systems for particular technologies, including Windows File Server, Lustre, NetApp ONTAP and OpenZFS. Choose Windows File Server for compatible SMB/Windows use cases; Lustre for high-performance parallel file processing; ONTAP or OpenZFS for corresponding filesystem requirements. Check engine and feature support."
           ]
         },

@@ -23,3 +23,6 @@ dist-ssr/
 # Editor
 .vscode/
 .idea/
+
+# Private site configuration
+/.openai/

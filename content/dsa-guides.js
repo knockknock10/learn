@@ -1,0 +1,135 @@
+// First principles, a tempting mistake, its smallest useful counterexample and the follow-up.
+const DSA_GUIDES = {
+  pair:[
+    'An index is a position. Java starts counting at zero, so values[1] in [4, 1, 6, 3] is 1. The question asks where two numbers sit. The numbers themselves are only clues.',
+    'For each new number, a basic solution scans everything to its left. With 1,000 entries and no match that takes 499,500 comparisons. But if the target is 7 and the new number is 6, you already know the only possible partner is 1. A HashMap lets a value tell you the first index where you saw it. get returns null for an absent key here. putIfAbsent keeps the earliest index.',
+    'first.put(values[i], i);\nInteger partner = first.get(target - values[i]);',
+    'With [3] and target 6 this finds index 0 twice. Looking up first keeps the current item out of the past. Even after moving the write, ordinary put would replace the earliest index on [2, 2, 8] with target 10.',
+    'Use two pointers on a sorted array. If the sum is too small, the smallest value cannot work even with the largest. Move the left pointer. Reverse the reasoning for a sum that is too large. Each move removes one impossible endpoint.'],
+  rename:[
+    'A replacement applies at a specific moment. Starting from [1, 3], first replace 3 with 9. You get [1, 9]. Now replace 1 with 3. You get [3, 9]. This new 3 arrived too late to become 9.',
+    'Scanning the whole array after every change is easy to understand but repeats work. Pause time just before a change. Ask “If I were a 3 right now, what would I be at the very end?” At the end every value stays itself. Work backwards and update just the answer for the source. getOrDefault(to, to) reads the stored destination if present, otherwise it keeps to.',
+    'while (end.containsKey(x)) x = end.get(x);',
+    'After 3 becomes 9 and then 1 becomes 3, the final answer for 1 is already 3. Looking up 3 again applies an earlier operation a second time. A self-mapping such as 2 to 2 could even loop forever. Read the final answer exactly once.',
+    'In the original order the result is [3, 9]. Swap the changes and the first operation makes [3, 3]. The next makes [9, 9]. Timing is the reason the two results differ.'],
+  balance:[
+    'At a balance index the number under your finger belongs to neither side. A single number always balances. Both empty sides add to zero.',
+    'Add all numbers once. Imagine you have put them in the right bucket. Remove the current number, compare the buckets, then add it to the left bucket before advancing. Use long for sums because a total can exceed the largest int even when individual entries fit.',
+    'left += a[i];\nright -= a[i];\nif (left == right) return i;',
+    'For [7] this compares 7 to 0. Move the addition after the comparison so the pivot is excluded.',
+    'Set prefix[0] to zero. Store the sum of the first i values at prefix[i]. Then the sum for indices l through r − 1 is prefix[r] − prefix[l]. O(n) extra memory buys O(1) per query.'],
+  brackets:[
+    'A stack removes the last thing added first. Imagine nested folders. You must leave the inner folder before you can leave the outer one. The top item is the closing symbol due next.',
+    'Storing just the number of open pairs loses their order. Use an ArrayDeque as a stack. push stores one expected closing character, pop returns and removes the newest, and isEmpty prevents popping an empty stack.',
+    'return opens == closes;',
+    '([)] contains two opening and two closing symbols, yet the third symbol closes the wrong pair. Counts lose the nesting order. A string containing only ( also shows why you must check for unfinished pairs after the loop.',
+    'Store the expected closer and its opening index together. On a mismatch or unmatched closing character return the current index. If openings remain, decide whether the contract wants the oldest unfinished opening or the end-of-input position.'],
+  chain:[
+    'A linked list is a chain of objects. Each Node stores a value and one next reference. A reference tells Java which object to visit. null means there is no next object.',
+    'Drawing a second list in reverse would copy every node. Instead, transfer the first node of the remaining chain to the front of the reversed chain. Keep a temporary bookmark to the rest before changing any arrow.',
+    'current.next = previous;\ncurrent = current.next;',
+    'At the first node previous is null. This immediately loses the rest of 3, 8, 5. Save current.next before redirecting it. Test repeated values because two nodes can hold the same number.',
+    'Remember the node before the segment and the node after it. Connect the former to the new segment head and the old segment head to the latter. A temporary dummy head simplifies a reversal starting at position one.'],
+  merge:[
+    'A run is a consecutive piece already in order. A single value is automatically a sorted run. A merge turns two sorted runs into a larger sorted run without re-sorting either side.',
+    'Repeatedly searching the entire input for its minimum is quadratic. With sorted halves you only need to compare the two front values. Write the smaller one into a separate buffer. On the next pass, the runs are twice as wide. The end bound is exclusive.',
+    'if (a[left] < a[right]) takeLeft(); else takeRight();',
+    'Assume both halves have an item left. On equal timestamps the right-hand record jumps in front of the left-hand one. The numeric answer still looks sorted, but a stable sort must preserve their original order. Use <= when taking from the left.',
+    'Keep one head per sorted file in a min-heap. Emit the smallest and refill only its file. Merging N records from k files costs O(N log k) comparisons for k ≥ 2, with O(k) heads plus I/O buffers.'],
+  'sorted-pair':[
+    'Nondecreasing means each value is at least the one before it. Two pointers are two integer indices that move inward. Start with the smallest and largest possible partners.',
+    'Trying every pair ignores the ordering. Suppose the sum of the two ends is too large. Pairing the right end with anything farther right than the current left only increases or preserves that sum. Discard the right end. Cast before adding so Java computes the sum as a long.',
+    'long sum = a[left] + a[right];',
+    'Two int values of 2,147,483,647 overflow to −2 before assignment. Casting one operand to long before addition prevents this false match.',
+    'When the values differ, multiply their counts and move past both groups. If both ends hold the same value, all m remaining values are equal. Count m(m−1)/2 pairs and stop. Use long for the product.'],
+  window:[
+    'A substring is one continuous piece. Removing a letter from the middle creates a gap. The left and right indices are the two ends of your current substring.',
+    'Try extending the right end by one letter. If that letter is already inside, the start must jump just beyond its earlier occurrence. Store the index after the last appearance of each letter. Zero is a useful default because the first possible start is zero.',
+    'left = after[letter];',
+    'With abba, the second b moves left to 2. The last a was previously at 0 and would move left back to 1. The resulting bba is invalid. Use Math.max to keep left from moving backwards.',
+    'Keep a frequency for every character and a count of distinct letters. Shrink while there are more than two distinct letters. Decrease the distinct count only when a frequency reaches zero. Repeats such as aaaa remain valid.'],
+  prefix:[
+    'A prefix is the part before a cut in the array. Put a cut before the first number as well. For [1, −1, 1], the four cut totals are 0, 1, 0, 1.',
+    'A span between two cuts has total equal to the right cut minus the left cut. Rearrange that equation. For current total p, find every earlier cut with total p − k. Frequency means how many times that total occurred, including the empty prefix. A HashSet would forget repeated cuts.',
+    'counts.merge(sum, 1, Integer::sum);\nanswer += counts.getOrDefault(sum - k, 0);',
+    'On [0] with k = 0, recording this cut before querying counts the same cut as both boundaries. That empty span gives 2 instead of 1. Count matches first.',
+    'For the longest span keep the earliest index of each prefix. Seed sum 0 at index −1. Each current index i offers length i minus the earliest index for sum − k. Keep the maximum.'],
+  bound:[
+    'You are looking for the first position where a yes/no condition switches from false to true. If it never switches, the insertion position is just beyond the array.',
+    'The undecided indices run from lo up to but excluding hi. Start with hi equal to length. Test the middle. A value too small rules out the entire left portion including mid. Otherwise mid is a possible answer, and you should keep looking left.',
+    'if (a[mid] == target) return mid;',
+    'For [2, 4, 4, 7] the first midpoint is 2, but the first qualifying 4 is at 1. Set hi to mid when a value qualifies. If you set hi to mid − 1, you may discard the boundary itself.',
+    'Move lo past values <= target to find the first strictly greater value. On [2,4,4,7] for 4 the boundaries are 1 and 3. The difference 2 is the number of occurrences.'],
+  intervals:[
+    'An interval [2, 5] includes both endpoints. Two outages with an endpoint in common form a single outage. Overlap can also connect several ranges indirectly.',
+    'Sort by start. Carry the furthest covered end for the current group. If a start lies beyond that end, every later start will also lie beyond it. You can finish that group without looking back.',
+    'end = r[1];',
+    'Processing [1,10], [2,4], [9,12] would shrink the end from 10 to 4 and invent a gap. Keep the larger end whenever intervals overlap.',
+    'For half-open meetings, sort starts and ends as events. Process ends first when times tie, so a room can be reused immediately. Add one at a start, subtract one at an end and track the peak. Ignore zero-length meetings.'],
+  hotter:[
+    'Every reading asks a question that a future reading may answer. The wait is a distance between two indices. The temperature difference is irrelevant.',
+    'Put unanswered indices on a stack. A new reading can answer several at once. Resolve smaller readings from the top until the next unresolved one is at least as high. Each resolved index leaves forever. This explains why the nested loop is linear overall.',
+    'while (!waiting.isEmpty() && a[i] >= a[waiting.peek()])',
+    'The first 3 in [3,3] would incorrectly be assigned a one-step wait. A strict increase must use >. In [3,3,4], both entries have to wait until the 4.',
+    'If equality qualifies, replace > with >=. The answer for [3,3] then becomes [1,0].'],
+  heap:[
+    'The kth largest value is the last one that would fit in a top-k leaderboard. Equal scores fill separate places. A min-heap keeps its smallest member at the root.',
+    'You could sort the full history, but only k leaders still matter. Add the new value, then remove the smallest when size exceeds k. PriorityQueue.element reads the root without removing it. The remaining heap entries need not be in sorted order.',
+    'PriorityQueue<Integer> top = new PriorityQueue<>(Comparator.reverseOrder());',
+    'Removing the head of this max-heap discards the largest. With [7,2,9] and k = 2 it loses 9, leaving 7 and 2. Add 8 and it loses 8 too, returning 7 instead of 8.',
+    'Count occurrences in a map first. Use a heap of at most k IDs ordered with the worst candidate at the head. If smaller IDs win ties, evict the larger ID first among equal frequencies.'],
+  choose:[
+    'A subset is a choice of positions. Each reviewer can be taken once. Choosing two different people who each need two minutes produces two distinct single-person teams.',
+    'Fix one position at a time. Taking it reduces the time still needed. Skipping it keeps that time. Advance the position in both branches. Backtracking explores one branch, returns to the previous decision, then tries the other.',
+    'return count(i, left - times[i]) + count(i + 1, left);',
+    'Taking a reviewer without advancing the index allows that reviewer again. A single two-minute reviewer cannot fill a four-minute target here. Both branches must advance.',
+    'With [0,1] and target 0 both the empty team and the zero-minute reviewer work. Return a count only after considering all positions. For large inputs memoize by position and remaining sum.'],
+  tree:[
+    'Depth counts edges from the root. The root is at depth zero. The queue contains positions waiting for a visit. A queue removes the oldest position first.',
+    'Processing one depth at a time requires a boundary. Freeze the size of the queue before the loop because each removal may add children. A missing slot is null and contributes no value. Start the largest value at Integer.MIN_VALUE to allow negatives.',
+    'for (int i = 0; i < q.size(); i++) { /* visit and enqueue */ }',
+    'With root 1 and children 9 and 8 the queue grows from one to two. Re-reading its size lets a child enter the root level. Save the original count before processing.',
+    'Pass the depth into a recursive traversal, extending or updating one maximum per depth. A very wide balanced tree has logarithmic recursion depth while a queue can hold a whole level. A very deep tree can overflow the call stack.'],
+  islands:[
+    'Treat each failed cell as a dot and join it to the failed dots directly above, below, left and right. A connected group includes every dot reachable along those links.',
+    'Scan for an unvisited failure. Count one group, then follow all of its links with a stack before resuming the scan. Mark each cell as soon as you schedule it. Overwriting a 1 with 0 is safe only because the problem permits mutation.',
+    'for (int dr = -1; dr <= 1; dr++)\n    for (int dc = -1; dc <= 1; dc++) visit(r+dr,c+dc);',
+    'This includes diagonal neighbours and the cell itself. In [[1,0],[0,1]] the diagonal shortcut joins two distinct groups. Only moves with |dr| + |dc| = 1 qualify.',
+    'Use a separate visited grid. Each side facing the outside or an original zero contributes one to perimeter. Track area and perimeter for each component. Keep the perimeter of the maximum-area component and decide how to handle area ties.'],
+  hops:[
+    'An adjacency list is an array of neighbour lists. If links[0] is [1,2], you can move from 0 to 1 or 2. It says nothing about which machines can move back to 0.',
+    'First discover all machines one hop away, then those two hops away. A queue keeps this order. Mark a machine’s distance when adding it so the same machine cannot enter repeatedly. A distance of −1 means unseen.',
+    'dist[0] = 1;',
+    'With a single machine, the destination is already the start. No link has been crossed. Its distance must be 0. Counting machines and counting links differ by one on a path.',
+    'A direct link can take 100 ms while two links via another server take 1 ms each. Minimum hops picks 100 ms. For nonnegative edge weights use Dijkstra’s algorithm with a minimum-distance priority queue.'],
+  build:[
+    'Each arrow u to v means u must finish before v. The incoming edge count is the number of tasks still blocking v. Zero means ready.',
+    'Start with every unblocked task. When a task finishes, decrement the remaining prerequisites of each dependent. Only the transition to zero makes a dependent ready. The order of independent ready tasks can vary.',
+    'if (--need[v] <= 1) ready.add(v);',
+    'If both A and B must finish before C, removing A leaves one blocker. This condition releases C early and may enqueue C twice. Require exactly zero.',
+    'Replace the queue with a min-heap of available IDs. The smallest legal next choice gives the lexicographically smallest order. Each task enters and leaves at most once, so time becomes O(E + V log V).'],
+  dp:[
+    'Dynamic programming stores answers to smaller problems. Here the smaller problem is the best reward using just a prefix of the release slots.',
+    'When you reach a slot, compare skipping it with taking it. Skipping keeps the previous best. Taking adds this reward to the best ending before its neighbour. Both older answers must still be available when the comparison is made.',
+    'older = last;\nlast = Math.max(last, older + x);',
+    'The overwrite makes both variables refer to the same prefix. [4,5] would give 9 even though the two slots conflict. Compute next first and then shift both saved answers.',
+    'For a circle with at least two slots, one endpoint must be excluded. Take the better of solving without the first and solving without the last. Return the only reward for one slot and zero for none.'],
+  coins:[
+    'You need an exact total with as few batches as possible. A size may be used repeatedly. dp[x] means the smallest number of batches that reach exactly x jobs.',
+    'Work from small totals to large totals. For a final batch of size s, the earlier batches must total x − s. Try every legal s and keep the smallest answer plus one. Use n + 1 as the impossible marker because all batch sizes are at least one.',
+    'Arrays.fill(dp, 0);',
+    'With only size 2 available, total 1 is impossible. Zero would claim that no batches can process one job and would incorrectly improve future answers. Only dp[0] should begin at zero.',
+    'Store the size that improved dp[x] as last[x]. If the target is reachable, repeatedly append last[x] and subtract it from x until x reaches zero. Positive sizes guarantee progress.'],
+  schedule:[
+    'A half-open interval [2,3) frees its room exactly at 3. Your goal is the largest count of interviews. Their lengths and rewards do not contribute to this count.',
+    'Choose a compatible interview that ends first. Replacing an optimal schedule’s first interview by this one cannot push its finish later. Everything that fitted afterwards still fits. Repeat that argument on the remaining time.',
+    'Arrays.sort(slots, Comparator.comparingInt(s -> s[0]));',
+    'Starting earliest chooses [1,9) and blocks [2,3) and [3,4). Sorting by finish picks both shorter interviews. Use >= against the previous finish so touching interviews remain legal.',
+    'If [1,9) pays 100 and the two shorter slots pay 1 each, earliest finish loses. Sort by finish and find the last compatible predecessor p(i). Compare skipping i with its reward plus the best up to p(i).'],
+  union:[
+    'A connected component is a group of services with paths between them. Each group chooses a representative called its root. Two services belong together exactly when their roots match.',
+    'At first each service is its own parent. Follow parent links until a node points to itself. Merge distinct roots and decrement the group count once. Attach the smaller tree beneath the larger and shorten paths during lookups.',
+    'if (a != b) parent[b] = a;\ncomponents--;',
+    'For two services, adding the same edge twice should leave one group. An unconditional decrement reports zero. Decrement only when the representatives were distinct.',
+    'Consider a triangle. One link may have been ignored because its endpoints were already connected. Removing another link can leave the graph connected via the ignored edge. Ordinary union–find has discarded the information needed to decide that.']
+};

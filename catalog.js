@@ -3,7 +3,7 @@ const CATALOG = [
  {id:'aws',title:'AWS',description:'Cloud fundamentals, AWS services and certification paths.',icon:'cloud',courses:[
   {id:'fundamentals',title:'AWS Fundamentals',description:'Start with cloud computing and the AWS ecosystem.',icon:'cloud'},
   {id:'cloud-practitioner',title:'Cloud Practitioner',description:'AWS Certified Cloud Practitioner · CLF-C02',icon:'award',modules:[{id:'cloud',title:'Cloud Concepts',weight:24},{id:'security',title:'Security and Compliance',weight:30},{id:'technology',title:'Cloud Technology and Services',weight:34},{id:'billing',title:'Billing, Pricing, and Support',weight:12}],source:{label:'Official AWS exam guide',url:'https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html'}},
-  {id:'solutions-architect',title:'Solutions Architect',description:'Associate-level cloud architecture and design.',icon:'layers'}
+  {id:'solutions-architect',title:'Solutions Architect',description:'An architecture workshop on availability, storage, queues and recovery.',icon:'layers'}
  ]},
  {id:'dsa',title:'Data Structures & Algorithms',description:'Build problem-solving skills, patterns and interview readiness.',icon:'nodes',courses:[
   {id:'fundamentals',title:'DSA Fundamentals',description:'Complexity, problem-solving and core data structures.',icon:'nodes'},
@@ -28,7 +28,7 @@ const CATALOG = [
   {id:'react',title:'React',description:'Component architecture, state and frontend performance.',icon:'nodes'}
  ]},
  {id:'devops',title:'Cloud & DevOps',description:'Learn to ship, operate and automate software in production.',icon:'terminal',courses:[
-  {id:'linux',title:'Linux & Networking',description:'Operating systems, shell and network fundamentals.',icon:'terminal'},
+  {id:'linux',title:'Linux & Networking',description:'Processes, CPU scheduling, paging, synchronization and TCP/IP.',icon:'terminal'},
   {id:'docker',title:'Docker',description:'Containers, images and application packaging.',icon:'layers'},
   {id:'kubernetes',title:'Kubernetes',description:'Container orchestration and workload operations.',icon:'network'},
   {id:'cicd',title:'CI/CD',description:'Build pipelines, test automation and releases.',icon:'nodes'},

@@ -16,8 +16,8 @@ const CLF_SERVICE_GROUPS=[
     "Application integration",
     {
       "EventBridge": "messaging-integration",
-      "SNS": "messaging-integration",
-      "SQS": "messaging-integration",
+      "Simple Notification Service (SNS)": "messaging-integration",
+      "Simple Queue Service (SQS)": "messaging-integration",
       "Step Functions": "messaging-integration"
     }
   ],
@@ -25,7 +25,7 @@ const CLF_SERVICE_GROUPS=[
     "Business applications",
     {
       "Amazon Connect": "business-enduser-services",
-      "SES": "business-enduser-services"
+      "Simple Email Service (SES)": "business-enduser-services"
     }
   ],
   [
@@ -50,9 +50,9 @@ const CLF_SERVICE_GROUPS=[
   [
     "Containers",
     {
-      "ECR": "containers-serverless",
-      "ECS": "containers-serverless",
-      "EKS": "containers-serverless"
+      "Elastic Container Registry (ECR)": "containers-serverless",
+      "Elastic Container Service (ECS)": "containers-serverless",
+      "Elastic Kubernetes Service (EKS)": "containers-serverless"
     }
   ],
   [
@@ -141,7 +141,7 @@ const CLF_SERVICE_GROUPS=[
     {
       "Application Discovery Service": "migration-services",
       "Application Migration Service": "migration-services",
-      "DMS": "migration-services",
+      "Database Migration Service (DMS)": "migration-services",
       "Migration Evaluator": "migration-services",
       "Migration Hub": "migration-services",
       "Schema Conversion Tool": "migration-services"
@@ -174,10 +174,10 @@ const CLF_SERVICE_GROUPS=[
       "Directory Service": "identity-protection",
       "Firewall Manager": "security-services",
       "GuardDuty": "security-services",
-      "IAM": "iam-policies",
+      "Identity and Access Management (IAM)": "iam-policies",
       "IAM Identity Center": "identity-protection",
       "Inspector": "security-services",
-      "KMS": "encryption-data",
+      "Key Management Service (KMS)": "encryption-data",
       "Macie": "encryption-data",
       "Resource Access Manager": "audit-governance",
       "Secrets Manager": "identity-protection",
@@ -197,8 +197,8 @@ const CLF_SERVICE_GROUPS=[
     "Storage",
     {
       "AWS Backup": "block-file-backup",
-      "EBS": "block-file-backup",
-      "EFS": "block-file-backup",
+      "Elastic Block Store (EBS)": "block-file-backup",
+      "Elastic File System (EFS)": "block-file-backup",
       "Elastic Disaster Recovery": "block-file-backup",
       "FSx": "block-file-backup",
       "S3": "s3-object-storage",
